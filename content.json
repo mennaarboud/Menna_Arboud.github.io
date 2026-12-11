@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "text": {},
+ "projects": [
+  {
+   "id": "p1",
+   "ph": "compound",
+   "year": "2018 – 2019",
+   "title": {
+    "en": "Residential Compound",
+    "ar": "كمبوند سكني"
+   },
+   "type": {
+    "en": "Professional · Technical office",
+    "ar": "مهني · مكتب فني"
+   },
+   "loc": {
+    "en": "Egypt",
+    "ar": "مصر"
+   },
+   "desc": {
+    "en": "Technical-office work with Adel Rizk Group on a residential compound: reviewing design submittals for accuracy and preparing construction documentation.",
+    "ar": "عمل بالمكتب الفني مع مجموعة عادل رزق على مشروع كمبوند سكني: مراجعة مستندات التصميم للتأكد من دقتها وإعداد مستندات التنفيذ."
+   }
+  },
+  {
+   "id": "p2",
+   "ph": "facade",
+   "year": "2021",
+   "title": {
+    "en": "Affordable Housing Envelopes",
+    "ar": "أغلفة مباني الإسكان الميسّر"
+   },
+   "type": {
+    "en": "Research · RETBE'21",
+    "ar": "بحث · مؤتمر RETBE'21"
+   },
+   "loc": {
+    "en": "Alexandria University",
+    "ar": "جامعة الإسكندرية"
+   },
+   "desc": {
+    "en": "Analytical study of contemporary materials and strategies used for government affordable-housing envelopes in Egypt, with recommendations to improve building performance.",
+    "ar": "دراسة تحليلية للمواد والاستراتيجيات المعاصرة المستخدمة في أغلفة مباني الإسكان الحكومي في مصر، مع توصيات لتحسين أداء المبنى."
+   }
+  },
+  {
+   "id": "p3",
+   "ph": "thesis",
+   "year": "2018 – 2023",
+   "title": {
+    "en": "Façade Treatment Testing",
+    "ar": "اختبار معالجات الواجهات"
+   },
+   "type": {
+    "en": "M.Sc. Thesis",
+    "ar": "رسالة ماجستير"
+   },
+   "loc": {
+    "en": "Alexandria University",
+    "ar": "جامعة الإسكندرية"
+   },
+   "desc": {
+    "en": "Testing and evaluating current materials and treatment methods for residential façades in Egypt to achieve lower energy use.",
+    "ar": "اختبار وتقييم المواد وطرق المعالجة الحالية لواجهات المباني السكنية في مصر لتحقيق استهلاك أقل للطاقة."
+   }
+  },
+  {
+   "id": "p4",
+   "ph": "grad",
+   "year": "2017",
+   "title": {
+    "en": "Graduation Project",
+    "ar": "مشروع التخرج"
+   },
+   "type": {
+    "en": "Academic · Housing section",
+    "ar": "أكاديمي · قسم الإسكان"
+   },
+   "loc": {
+    "en": "Alexandria University",
+    "ar": "جامعة الإسكندرية"
+   },
+   "desc": {
+    "en": "Housing-section graduation project, rated Excellent.",
+    "ar": "مشروع تخرج بقسم الإسكان بتقدير امتياز."
+   }
+  },
+  {
+   "id": "p5",
+   "ph": "school",
+   "year": "2014",
+   "title": {
+    "en": "Primary School Renovation",
+    "ar": "ترميم مدرسة ابتدائية"
+   },
+   "type": {
+    "en": "Site experience",
+    "ar": "خبرة موقع"
+   },
+   "loc": {
+    "en": "Al-Beheira",
+    "ar": "البحيرة"
+   },
+   "desc": {
+    "en": "Site training with the Housing Directorate of Al-Beheira on the renovation of a primary school.",
+    "ar": "تدريب ميداني مع مديرية الإسكان بالبحيرة على مشروع ترميم مدرسة ابتدائية."
+   }
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "ph": "a",
+   "h": 300,
+   "cap": {
+    "en": "Exterior render",
+    "ar": "رندر خارجي"
+   }
+  },
+  {
+   "id": "s2",
+   "ph": "b",
+   "h": 420,
+   "cap": {
+    "en": "Site photograph",
+    "ar": "صورة موقع"
+   }
+  },
+  {
+   "id": "s3",
+   "ph": "c",
+   "h": 260,
+   "cap": {
+    "en": "Concept sketch",
+    "ar": "اسكتش فكرة"
+   }
+  },
+  {
+   "id": "s4",
+   "ph": "d",
+   "h": 360,
+   "cap": {
+    "en": "Interior perspective",
+    "ar": "منظور داخلي"
+   }
+  },
+  {
+   "id": "s5",
+   "ph": "e",
+   "h": 300,
+   "cap": {
+    "en": "Physical model",
+    "ar": "مجسّم"
+   }
+  },
+  {
+   "id": "s6",
+   "ph": "f",
+   "h": 440,
+   "cap": {
+    "en": "Façade detail",
+    "ar": "تفصيلة واجهة"
+   }
+  }
+ ],
+ "pages": null
+}
