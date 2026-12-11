@@ -1,6 +1,10 @@
 {
  "version": 1,
- "text": {},
+ "text": {
+  "hero.cta1": {
+   "en": "OPEN THE PORTFOLIO"
+  }
+ },
  "projects": [
   {
    "id": "p1",
