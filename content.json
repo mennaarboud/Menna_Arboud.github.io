@@ -101,6 +101,9 @@
   },
   "x4.b1": {
    "hidden": true
+  },
+  "x4.b2": {
+   "hidden": true
   }
  },
  "projects": [
