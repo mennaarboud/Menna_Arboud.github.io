@@ -44,7 +44,11 @@
    "en": "VERY GOOD WITH HONORS, B.SC."
   }
  },
- "style": {},
+ "style": {
+  "s2.3v": {
+   "size": 0.9
+  }
+ },
  "projects": [
   {
    "id": "p1",
