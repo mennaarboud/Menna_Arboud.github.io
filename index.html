@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mennat Allah Arboud — Architect</title>
-<meta name="description" content="Mennat Allah Arboud — Architect, teaching assistant and researcher. Portfolio and CV.">
+<meta name="description" content="Mennat Allah Arboud — Architect and teaching assistant. Portfolio and CV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Naskh+Arabic:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
@@ -13,45 +13,39 @@
 :root{
   --bg:#0E0E0E; --bg2:#161616; --bg3:#1E1E1E; --line:#2C2C2C;
   --ink:#F3F1EC; --ink2:#D2CEC6; --mute:#A29E96; --gold:#CFAE68; --gold2:#E2C78C;
-  --display:'Playfair Display',Georgia,serif;
-  --body:'Cormorant Garamond',Georgia,serif;
-  --cap:'Cinzel',serif;
+  --display:'Playfair Display',Georgia,serif; --body:'Cormorant Garamond',Georgia,serif; --cap:'Cinzel',serif;
   --ls:.28em; --max:1180px;
 }
 html[dir=rtl]{ --display:'Amiri',serif; --body:'Noto Naskh Arabic','Amiri',serif; --cap:'Noto Naskh Arabic',serif; --ls:0; }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{overflow-x:clip}
-#portfolio{overflow:hidden}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:600;font-size:20px;line-height:1.6;-webkit-font-smoothing:antialiased}
-html[dir=rtl] body{font-size:18px;line-height:1.95;font-weight:600}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:600;font-size:20px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[dir=rtl] body{font-size:18px;line-height:1.95}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,5vw,64px)}
 section{padding:clamp(80px,11vw,150px) 0;border-top:1px solid var(--line)}
+#portfolio{overflow:hidden}
 .ltr{direction:ltr;unicode-bidi:isolate}
-
-/* labels & headings */
 .cap{font-family:var(--cap);font-weight:700;font-size:13px;letter-spacing:var(--ls);text-transform:uppercase;color:var(--mute)}
 html[dir=rtl] .cap{font-size:15px}
-.gold{color:var(--gold)}
 .sh{display:flex;align-items:baseline;gap:18px;margin-bottom:26px}
 .sh .num{font-family:'Cinzel',serif;font-weight:700;color:var(--gold);font-size:14px;letter-spacing:.2em;min-width:34px}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12}
 h2{font-size:clamp(38px,5.4vw,64px);margin-bottom:18px;letter-spacing:-.01em}
 html[dir=rtl] h2{line-height:1.4;letter-spacing:0}
-h2 em,h1 em{font-style:italic;color:var(--gold)}
-html[dir=rtl] h1 em,html[dir=rtl] h2 em{font-style:normal}
+h1 em{font-style:italic;color:var(--gold)}
+html[dir=rtl] h1 em{font-style:normal}
 .lead{color:var(--ink2);max-width:60ch;font-size:21px}
 html[dir=rtl] .lead{font-size:18.5px}
 
-/* ============ NAV ============ */
+/* NAV */
 nav{position:sticky;top:0;z-index:50;background:rgba(14,14,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
 .logo{font-family:'Cinzel',serif;font-weight:700;color:var(--gold);letter-spacing:.3em;font-size:16px;direction:ltr}
 .nav-r{display:flex;align-items:center;gap:26px}
-.links{display:flex;gap:26px}
+.links{display:flex;gap:24px}
 .links a{font-family:var(--cap);font-weight:700;font-size:12.5px;letter-spacing:var(--ls);text-transform:uppercase;color:var(--ink2);transition:.2s}
 html[dir=rtl] .links a{font-size:15.5px}
 .links a:hover{color:var(--gold)}
@@ -62,14 +56,14 @@ html[dir=rtl] .links a{font-size:15.5px}
 .burger{display:none;background:none;border:0;width:36px;height:36px;position:relative}
 .burger span{position:absolute;left:6px;right:6px;height:2px;background:var(--ink)}
 .burger span:nth-child(1){top:11px}.burger span:nth-child(2){top:17px}.burger span:nth-child(3){top:23px}
-@media(max-width:960px){
+@media(max-width:1000px){
   .links{position:fixed;inset:70px 0 auto 0;background:var(--bg);flex-direction:column;padding:26px;gap:20px;border-bottom:1px solid var(--line);transform:translateY(-140%);transition:.35s;z-index:49}
   .links.open{transform:none}
   .links a{font-size:15px}
   .burger{display:block}
 }
 
-/* ============ SPLASH ============ */
+/* SPLASH */
 .splash{position:fixed;inset:0;z-index:300;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;gap:30px;padding:24px;text-align:center}
 .splash.show{display:flex}
 .splash .nm{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(34px,6vw,62px);line-height:1.1}
@@ -84,7 +78,7 @@ html[dir=rtl] .links a{font-size:15.5px}
 .splash .opts .en{font-family:'Playfair Display',serif;font-weight:700;font-size:21px}
 .splash .opts .ar{font-family:'Amiri',serif;font-weight:700;font-size:23px}
 
-/* ============ HERO ============ */
+/* HERO */
 .hero{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 0 70px}
 .hero h1{font-size:clamp(50px,9vw,124px);letter-spacing:-.015em;margin-top:26px}
 html[dir=rtl] .hero h1{line-height:1.35;letter-spacing:0}
@@ -96,34 +90,32 @@ html[dir=rtl] .hero .tag{font-style:normal}
 .tlink{font-family:var(--cap);font-weight:700;font-size:13px;letter-spacing:var(--ls);text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--gold);padding-bottom:6px;transition:.2s}
 html[dir=rtl] .tlink{font-size:16px}
 .tlink:hover{color:var(--gold)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:70px auto 0;max-width:820px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats div{padding:24px 14px}
-.stats div+div{border-inline-start:1px solid var(--line)}
-.stats b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(28px,3.5vw,40px);color:var(--gold);line-height:1.2}
+.stats{display:flex;margin:70px auto 0;max-width:820px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats>div{flex:1;padding:24px 14px;position:relative}
+.stats>div+div{border-inline-start:1px solid var(--line)}
+.stats b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(26px,3.5vw,40px);color:var(--gold);line-height:1.25}
 .stats small{display:block;margin-top:6px;font-family:var(--cap);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 html[dir=rtl] .stats small{font-size:14px;letter-spacing:0}
 
-/* ============ ABOUT ============ */
+/* ABOUT */
 .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,6vw,100px)}
-.about-q{font-family:var(--display);font-weight:600;font-size:clamp(23px,2.7vw,31px);line-height:1.45;color:var(--ink)}
-.about p+p{margin-top:18px}
+.about-q{font-family:var(--display);font-weight:600;font-size:clamp(23px,2.7vw,31px);line-height:1.45}
 .about .body p{color:var(--ink2)}
-.clist{display:grid;gap:0;margin-top:10px}
-.clist div{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:17px;align-items:baseline}
-html[dir=rtl] .clist div{font-size:16px}
+.about .body p.about-q{color:var(--ink)}
+.clist{margin-top:10px}
+.clist>div{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:17px;align-items:baseline;position:relative}
+html[dir=rtl] .clist>div{font-size:16px}
 .clist .cap{font-size:11px}
 html[dir=rtl] .clist .cap{font-size:14px}
-.words{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 0;color:var(--ink2);font-size:18px}
-.words span:not(:last-child)::after{content:"·";color:var(--gold);margin:0 12px;font-weight:700}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
 
-/* ============ ROWS (experience etc.) ============ */
+/* ROWS */
 .rows{border-top:1px solid var(--line);margin-top:30px}
-.row{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);position:relative}
 .row .when{font-family:var(--cap);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-top:8px}
 html[dir=rtl] .row .when{font-size:15px;letter-spacing:0}
 .row h3{font-size:clamp(24px,2.6vw,30px)}
-.row .org{color:var(--ink2);font-weight:700;margin:4px 0 10px;font-size:18px}
+.row .org{color:var(--ink2);font-weight:700;margin:8px 0 6px;font-size:18px}
 html[dir=rtl] .row .org{font-size:16.5px}
 .row ul{list-style:none;color:var(--ink2)}
 .row li{position:relative;padding-inline-start:22px}
@@ -132,39 +124,36 @@ html[dir=rtl] .row .org{font-size:16.5px}
 .row i{font-style:italic;color:var(--ink)}
 html[dir=rtl] .row i{font-style:normal}
 .certs{list-style:none}
-.certs li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
-.certs li::before{display:none}
+.certs>li{position:relative;display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);padding-inline-start:0!important}
+.certs>li::before{display:none}
+.certs .cn{display:block;color:var(--ink);font-weight:700}
+.certs .co{display:block;color:var(--mute);font-size:16px}
 .certs .y{font-family:'Cinzel',serif;font-weight:700;color:var(--gold);font-size:14px;flex:none}
 @media(max-width:760px){.row{grid-template-columns:1fr;gap:6px}}
 
-/* ============ SKILLS ============ */
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:30px}
-.cols3>div{padding:30px 28px 30px 0}
-.cols3>div+div{border-inline-start:1px solid var(--line);padding-inline-start:28px}
-html[dir=rtl] .cols3>div{padding:30px 0 30px 28px}
-html[dir=rtl] .cols3>div+div{padding-inline-start:28px}
+/* SKILLS */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:30px}
+.cols3>div{padding:30px 28px;position:relative}
+.cols3>div:first-child{padding-inline-start:0}
+.cols3>div+div{border-inline-start:1px solid var(--line)}
 .cols3 h3{font-size:22px;margin-bottom:18px}
 .cols3 ul{list-style:none;display:grid;gap:10px;color:var(--ink2);font-size:18.5px}
 html[dir=rtl] .cols3 ul{font-size:16.5px}
-.cols3 li{display:flex;justify-content:space-between;gap:10px}
-.cols3 li .s{font-family:var(--cap);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding-top:4px;flex:none}
-html[dir=rtl] .cols3 li .s{font-size:13px;letter-spacing:0}
-@media(max-width:860px){.cols3{grid-template-columns:1fr}.cols3>div,.cols3>div+div,html[dir=rtl] .cols3>div{padding:24px 0;border-inline-start:0;border-bottom:1px solid var(--line)}}
+@media(max-width:860px){.cols3{grid-template-columns:1fr}.cols3>div,.cols3>div+div{padding:24px 0;border-inline-start:0;border-bottom:1px solid var(--line)}}
 
-/* ============ PROJECTS ============ */
+/* PROJECTS */
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 36px;margin-top:50px}
 .pcard{cursor:pointer;position:relative}
 .pcard .im{aspect-ratio:4/3;overflow:hidden;background:var(--bg2)}
-.pcard .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s;filter:grayscale(.15)}
-.pcard:hover .im img{transform:scale(1.04);filter:none}
+.pcard .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .im img{transform:scale(1.04)}
 .pcard .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
 .pcard .rn{font-family:'Cinzel',serif;font-weight:700;color:var(--gold);font-size:14px;letter-spacing:.15em;min-width:40px}
 .pcard h3{font-size:clamp(22px,2.4vw,28px);flex:1}
 .pcard .yr{font-family:'Cinzel',serif;font-weight:700;color:var(--mute);font-size:13px;letter-spacing:.12em}
 .pcard .ty{color:var(--ink2);font-size:17px;margin-top:4px;padding-inline-start:56px}
-html[dir=rtl] .pcard .ty{font-size:15.5px}
 @media(max-width:760px){.pgrid{grid-template-columns:1fr;gap:44px}}
-.add-card{display:none;border:1.5px dashed var(--gold);min-height:260px;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--gold);font-family:var(--cap);font-weight:700;letter-spacing:.1em;cursor:pointer}
+.add-card{display:none;border:1.5px dashed var(--gold);min-height:260px;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--gold);font-family:var(--cap);font-weight:700;cursor:pointer}
 .add-card b{font-size:44px;line-height:1;font-family:'Playfair Display',serif}
 body.editing .add-card{display:flex}
 .tools{position:absolute;top:12px;inset-inline-end:12px;display:none;gap:6px;z-index:3}
@@ -172,7 +161,7 @@ body.editing .tools{display:flex}
 .tools button{background:var(--bg);border:1px solid var(--gold);color:var(--gold);height:32px;min-width:32px;padding:0 12px;font-weight:700;font-size:13px}
 .tools button.danger{border-color:#c66;color:#e88}
 
-/* ============ SHOTS ============ */
+/* SHOTS */
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .shots{columns:3;column-gap:16px;margin-top:50px}
 .shot{break-inside:avoid;margin-bottom:16px;position:relative;cursor:zoom-in;overflow:hidden;background:var(--bg2)}
@@ -187,47 +176,74 @@ body.editing .edit-only{display:inline-flex!important}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-family:var(--cap);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.2s}
 html[dir=rtl] .btn{font-size:15px;letter-spacing:0}
 .btn:hover,.btn.solid{background:var(--gold);color:var(--bg)}
+.btn.sm{padding:7px 12px;font-size:11px}
+html[dir=rtl] .btn.sm{font-size:13px}
 
-/* ============ FLIPBOOK ============ */
+/* ============ LANDSCAPE FLIPBOOK ============ */
 .book-zone{direction:ltr}
-.book-stage{margin-top:56px;perspective:2600px;display:flex;justify-content:center;padding:10px 0}
-.book{--pw:min(440px,45vw);--ph:calc(var(--pw) * 1.36);position:relative;width:calc(var(--pw) * 2);height:var(--ph);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.book-stage{margin-top:56px;perspective:3000px;display:flex;justify-content:center;padding:10px 0 30px}
+.book{--pw:min(560px,45vw);--ph:calc(var(--pw) / 1.414);position:relative;width:calc(var(--pw) * 2);height:var(--ph);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
 .book.closed-start{transform:translateX(calc(var(--pw) * -.5))}
 .book.closed-end{transform:translateX(calc(var(--pw) * .5))}
-.book::after{content:"";position:absolute;left:0;right:0;bottom:-30px;height:30px;background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%);pointer-events:none}
+.book.single{--pw:min(92vw,720px);width:var(--pw);transform:none}
+.book-stage.single{overflow:hidden;perspective:2200px}
 .sheet{position:absolute;top:0;left:50%;width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,.05,.2,1);cursor:pointer}
+.book.single .sheet{left:0}
 .sheet.flipped{transform:rotateY(-180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f6f4ef;overflow:hidden}
-.face img{width:100%;height:100%;object-fit:cover}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f6f4ef;overflow:hidden;box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
 .face.back{transform:rotateY(180deg)}
-.face.front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 12%);pointer-events:none}
-.face.back::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.25),transparent 12%);pointer-events:none}
-.pageno{position:absolute;bottom:10px;font-family:'Cinzel',serif;font-weight:700;font-size:10px;color:#999;z-index:2}
-.face.front .pageno{right:16px}.face.back .pageno{left:16px}
-.book-ctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:44px}
+.book:not(.single) .face.front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 9%);pointer-events:none}
+.book:not(.single) .face.back::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.22),transparent 9%);pointer-events:none}
+/* page layouts: every image is fitted (contain) inside its cell */
+.pg{position:absolute;inset:0;padding:calc(var(--pw) * .04);display:grid;gap:calc(var(--pw) * .025);background:#f6f4ef}
+.pg.full{padding:0;gap:0}
+.pg figure{display:flex;flex-direction:column;min-width:0;min-height:0;gap:calc(var(--pw) * .008)}
+.pg figure img{flex:1;min-height:0;width:100%;height:100%;object-fit:contain}
+.pg figcaption{flex:none;font-family:var(--body);font-weight:700;color:#222;text-align:center;line-height:1.3;font-size:max(9px,calc(var(--pw) * .021))}
+.pg.n1{grid-template:1fr/1fr}
+.pg.n2{grid-template:1fr/1fr 1fr}
+.pg.n3{grid-template:1fr 1fr/1.35fr 1fr}.pg.n3 figure:first-child{grid-row:span 2}
+.pg.n4{grid-template:1fr 1fr/1fr 1fr}
+.pg.n5{grid-template:1fr 1fr/1.3fr 1fr 1fr}.pg.n5 figure:first-child{grid-row:span 2}
+.pg.n6{grid-template:1fr 1fr/1fr 1fr 1fr}
+.pg.nmany{grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr}
+.pageno{position:absolute;bottom:calc(var(--pw) * .012);font-family:'Cinzel',serif;font-weight:700;font-size:max(8px,calc(var(--pw) * .017));color:#999;z-index:2}
+.face.front .pageno{right:calc(var(--pw) * .02)}.face.back .pageno{left:calc(var(--pw) * .02)}
+.book.single .face .pageno{right:calc(var(--pw) * .02);left:auto}
+.book-ctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:20px}
 .book-ctl button{background:none;border:1.5px solid var(--gold);color:var(--gold);width:48px;height:48px;font-size:20px;font-weight:700;transition:.2s}
 .book-ctl button:hover{background:var(--gold);color:var(--bg)}
 .book-ctl .count{font-family:'Cinzel',serif;font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--ink2);min-width:140px;text-align:center}
 .book-hint{text-align:center;margin-top:14px;font-size:15px;color:var(--mute)}
-.page-mgr{display:none;margin-top:40px;border-top:1px solid var(--line);padding-top:26px}
+/* page manager (edit mode) */
+.page-mgr{display:none;margin-top:44px;border-top:1px solid var(--line);padding-top:28px}
 body.editing .page-mgr{display:block}
-.page-mgr .r{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-.page-mgr .hint{font-size:15px;color:var(--mute)}
-.thumbs{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;direction:ltr}
-.th{flex:none;width:86px;border:1px solid var(--line);background:var(--bg2);position:relative}
-.th img{width:100%;aspect-ratio:600/816;object-fit:cover}
-.th .n{position:absolute;top:3px;left:6px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 0 4px #000}
-.th .tb{display:flex}
-.th .tb button{flex:1;background:var(--bg);border:0;color:var(--ink2);font-weight:700;padding:3px 0}
-.th .tb button:hover{color:var(--gold)}
-@media(max-width:600px){.book{--pw:min(300px,44vw)}}
+.page-mgr .r{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.page-mgr .hint{font-size:15px;color:var(--mute);margin-bottom:22px}
+.pm-list{display:grid;gap:18px}
+.pm-page{border:1px solid var(--line);background:var(--bg2);padding:16px}
+.pm-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pm-head b{font-family:var(--cap);font-weight:700;color:var(--gold);letter-spacing:.1em}
+.pm-head .ctr{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pm-head label.chk{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--ink2)}
+.pm-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.pm-item{background:var(--bg);border:1px solid var(--line);padding:10px;display:grid;gap:8px}
+.pm-item .ph{position:relative;aspect-ratio:1.414;background:#f6f4ef}
+.pm-item .ph img{width:100%;height:100%;object-fit:contain}
+.pm-item .ph .ix{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.pm-item .ph .ix button{background:var(--bg);color:var(--gold);border:1px solid var(--gold);width:28px;height:28px;font-weight:700}
+.pm-item textarea{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-size:14px;padding:6px 8px;min-height:44px;resize:vertical;width:100%;font-weight:600}
+.pm-item textarea[dir=rtl]{font-family:'Noto Naskh Arabic',serif}
+.pm-item textarea[dir=ltr]{font-family:'Cormorant Garamond',serif;font-size:16px}
+.pm-add{border:1.5px dashed var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;min-height:120px;cursor:pointer;font-weight:700;text-align:center;padding:10px}
 
-/* ============ CONTACT / FOOTER ============ */
+/* CONTACT / FOOTER */
 .contact h2{font-size:clamp(42px,6.5vw,84px);max-width:14ch}
 .big{display:block;font-family:var(--display);font-weight:700;font-style:italic;font-size:clamp(22px,3.4vw,40px);padding:18px 0;border-bottom:1px solid var(--line);transition:.2s;word-break:break-word}
 html[dir=rtl] .big{font-style:normal}
 .big:hover{color:var(--gold)}
 .refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:22px}
+.refs>div{position:relative}
 .refs b{display:block;font-family:var(--display);font-weight:700;font-size:19px}
 .refs span{color:var(--mute);font-size:16px}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:15px}
@@ -246,8 +262,30 @@ body.editing nav{position:relative}
 body.editing [data-t]{outline:1.5px dashed rgba(207,174,104,.6);outline-offset:4px;cursor:text}
 body.editing [data-t]:hover{background:rgba(207,174,104,.08)}
 body.editing [data-t]:focus{outline:2px solid var(--gold);background:var(--bg3)}
+/* hidden / empty text */
+body:not(.editing) .t-hidden,body:not(.editing) .t-empty,body:not(.editing) .b-hidden{display:none!important}
+body.editing .t-hidden,body.editing .b-hidden{opacity:.3}
+body.editing .t-empty{display:inline-block;min-width:3em;min-height:1em}
+body.editing .t-empty:empty::before{content:"…";color:var(--mute)}
+/* block hide buttons */
+.bh{display:none;position:absolute;top:6px;inset-inline-end:0;z-index:4;background:var(--bg);border:1px solid #c66;color:#e88;font-weight:700;font-size:12px;padding:3px 9px}
+body.editing .bh{display:block}
+.b-hidden .bh{border-color:var(--gold);color:var(--gold);opacity:1}
+body.editing .b-hidden{opacity:1}
+body.editing .b-hidden>*:not(.bh){opacity:.3}
+/* floating text toolbar */
+.ttb{position:fixed;z-index:150;display:none;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--gold);padding:6px 8px;box-shadow:0 14px 30px -10px rgba(0,0,0,.8);direction:ltr;flex-wrap:wrap;max-width:94vw}
+.ttb.show{display:flex}
+.ttb button{background:var(--bg2);border:1px solid var(--line);color:var(--ink);height:32px;min-width:32px;padding:0 9px;font-weight:700;font-size:14px}
+.ttb button:hover{border-color:var(--gold);color:var(--gold)}
+.ttb .sw{width:24px;height:24px;min-width:24px;padding:0;border:2px solid var(--line);border-radius:50%}
+.ttb .sw.on{border-color:var(--gold)}
+.ttb .sep{width:1px;height:24px;background:var(--line)}
+.ttb input[type=color]{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer}
+.ttb .sz{font-family:'Cinzel',serif;font-size:12px;color:var(--mute);min-width:40px;text-align:center}
+.ttb .del{color:#e88;border-color:#733}
 
-/* ============ OVERLAYS ============ */
+/* OVERLAYS */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
 .overlay.show{display:flex}
 .lb img{max-width:92vw;max-height:84vh;object-fit:contain}
@@ -265,11 +303,9 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
 .form input,.form textarea{background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:11px 12px;font-size:17px;font-weight:600;width:100%}
 .form [dir=rtl]{font-family:'Noto Naskh Arabic',serif}
 .form [dir=ltr]{font-family:'Cormorant Garamond',serif}
-.form input:focus,.form textarea:focus{outline:1.5px solid var(--gold)}
 .form textarea{min-height:100px;resize:vertical}
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form small{color:var(--mute);font-size:14px;line-height:1.5}
-.form small a{color:var(--gold);text-decoration:underline}
 @media(max-width:600px){.form .two{grid-template-columns:1fr}.modal{padding:28px 18px}}
 .drop{border:1.5px dashed var(--gold);padding:20px;text-align:center;color:var(--gold);font-weight:700;cursor:pointer}
 .drop img{max-height:150px;margin:10px auto 0}
@@ -298,6 +334,7 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
       <div class="links" id="links">
         <a href="#about" data-t="nav.about"></a>
         <a href="#experience" data-t="nav.exp"></a>
+        <a href="#education" data-t="nav.edu"></a>
         <a href="#projects" data-t="nav.projects"></a>
         <a href="#shots" data-t="nav.shots"></a>
         <a href="#portfolio" data-t="nav.portfolio"></a>
@@ -312,16 +349,16 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
 <!-- HERO -->
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="cap" data-t="hero.eyebrow"></div>
+    <div class="cap" data-t="h2.eyebrow"></div>
     <h1><span data-t="hero.first"></span> <em data-t="hero.last"></em></h1>
     <div class="vl"></div>
-    <div class="tag" data-t="hero.sub"></div>
-    <p class="lead" data-t="hero.lead"></p>
+    <div class="tag" data-t="h2.sub"></div>
+    <p class="lead" data-t="h2.lead"></p>
     <div class="ctas"><a href="#portfolio" class="tlink" data-t="hero.cta1"></a><a href="#projects" class="tlink" data-t="hero.cta2"></a></div>
     <div class="stats">
-      <div><b data-t="st1.v"></b><small data-t="st1.l"></small></div>
-      <div><b data-t="st2.v"></b><small data-t="st2.l"></small></div>
-      <div><b data-t="st3.v"></b><small data-t="st3.l"></small></div>
+      <div data-b="st1"><b data-t="s2.1v"></b><small data-t="s2.1l"></small></div>
+      <div data-b="st2"><b data-t="s2.2v"></b><small data-t="s2.2l"></small></div>
+      <div data-b="st3"><b data-t="s2.3v"></b><small data-t="s2.3l"></small></div>
     </div>
   </div>
 </header>
@@ -333,17 +370,16 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
       <div class="sh"><span class="num">I</span><span class="cap" data-t="about.eyebrow"></span></div>
       <h2 data-t="about.title"></h2>
       <div class="clist">
-        <div><span class="cap">Tel</span><span class="ltr" data-t="c.phone"></span></div>
-        <div><span class="cap">Email</span><span class="ltr" data-t="c.email"></span></div>
-        <div><span class="cap" data-t="c.addrL"></span><span data-t="c.addr"></span></div>
-        <div><span class="cap" data-t="c.langsL"></span><span data-t="c.langs"></span></div>
+        <div data-b="c-phone"><span class="cap" data-t="c.phoneL"></span><span class="ltr" data-t="c.phone"></span></div>
+        <div data-b="c-email"><span class="cap" data-t="c.emailL"></span><span class="ltr" data-t="c.email"></span></div>
+        <div data-b="c-addr"><span class="cap" data-t="c.addrL"></span><span data-t="c.addr"></span></div>
+        <div data-b="c-langs"><span class="cap" data-t="c.langsL"></span><span data-t="c2.langs"></span></div>
+        <div data-b="c-dob"><span class="cap" data-t="c.dobL"></span><span data-t="c.dob"></span></div>
       </div>
     </div>
     <div class="body reveal">
-      <p class="about-q" data-t="about.p1"></p>
-      <p style="margin-top:26px" data-t="about.p2"></p>
-      <p data-t="about.p3"></p>
-      <div class="words"><span data-t="sk.1"></span><span data-t="sk.2"></span><span data-t="sk.3"></span><span data-t="sk.4"></span><span data-t="sk.5"></span><span data-t="sk.6"></span><span data-t="sk.7"></span><span data-t="sk.8"></span></div>
+      <p class="about-q" data-t="ab2.p1"></p>
+      <p style="margin-top:26px" data-t="ab2.p2"></p>
     </div>
   </div>
 </section>
@@ -354,63 +390,78 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
     <div class="sh"><span class="num">II</span><span class="cap" data-t="exp.eyebrow"></span></div>
     <h2 data-t="exp.title"></h2>
     <div class="rows">
-      <div class="row reveal"><div class="when" data-t="j1.when"></div><div><h3 data-t="j1.t"></h3><div class="org" data-t="j1.org"></div><ul><li data-t="j1.b1"></li><li data-t="j1.b2"></li></ul></div></div>
-      <div class="row reveal"><div class="when" data-t="j2.when"></div><div><h3 data-t="j2.t"></h3><div class="org" data-t="j2.org"></div><ul><li data-t="j2.b1"></li><li data-t="j2.b2"></li></ul></div></div>
-      <div class="row reveal"><div class="when" data-t="j3.when"></div><div><h3 data-t="j3.t"></h3><div class="org" data-t="j3.org"></div><ul><li data-t="j3.b1"></li><li data-t="j3.b2"></li></ul></div></div>
-      <div class="row reveal"><div class="when" data-t="j4.when"></div><div><h3 data-t="j4.t"></h3><div class="org" data-t="j4.org"></div><ul><li data-t="j4.b1"></li><li data-t="j4.b2"></li></ul></div></div>
-      <div class="row reveal"><div class="when" data-t="j5.when"></div><div><h3 data-t="j5.t"></h3><div class="org" data-t="j5.org"></div><ul><li data-t="j5.b1"></li></ul></div></div>
+      <div class="row reveal" data-b="x1"><div class="when" data-t="x1.when"></div><div><h3 data-t="x1.t"></h3>
+        <div class="org" data-t="x1.o1"></div><ul><li data-t="x1.o1b1"></li><li data-t="x1.o1b2"></li></ul>
+        <div class="org" data-t="x1.o2"></div><ul><li data-t="x1.o2b1"></li></ul>
+        <div class="org" data-t="x1.o3"></div><ul><li data-t="x1.o3b1"></li></ul></div></div>
+      <div class="row reveal" data-b="x2"><div class="when" data-t="x2.when"></div><div><h3 data-t="x2.t"></h3><div class="org" data-t="x2.org"></div><ul><li data-t="x2.b1"></li><li data-t="x2.b2"></li></ul></div></div>
+      <div class="row reveal" data-b="x3"><div class="when" data-t="x3.when"></div><div><h3 data-t="x3.t"></h3><div class="org" data-t="x3.org"></div><ul><li data-t="x3.b1"></li><li data-t="x3.b2"></li></ul></div></div>
+      <div class="row reveal" data-b="x4"><div class="when" data-t="x4.when"></div><div><h3 data-t="x4.t"></h3><div class="org" data-t="x4.org"></div><ul><li data-t="x4.b1"></li><li data-t="x4.b2"></li></ul></div></div>
+      <div class="row reveal" data-b="x5"><div class="when" data-t="x5.when"></div><div><h3 data-t="x5.t"></h3><div class="org" data-t="x5.org"></div><ul><li data-t="x5.b1"></li></ul></div></div>
     </div>
   </div>
 </section>
 
-<!-- III · EDUCATION & RESEARCH -->
+<!-- III · EDUCATION -->
 <section id="education">
   <div class="wrap">
     <div class="sh"><span class="num">III</span><span class="cap" data-t="edu.eyebrow"></span></div>
-    <h2 data-t="sec.edu"></h2>
+    <h2 data-t="ed2.title"></h2>
     <div class="rows">
-      <div class="row reveal"><div class="when" data-t="ms.when"></div><div><h3 data-t="ms.t"></h3><div class="org" data-t="ms.org"></div><ul><li><span data-t="ms.b1a"></span> <i data-t="ms.b1b"></i></li><li data-t="ms.b2"></li></ul></div></div>
-      <div class="row reveal"><div class="when" data-t="bs.when"></div><div><h3 data-t="bs.t"></h3><div class="org" data-t="bs.org"></div><ul><li data-t="bs.b1"></li><li data-t="bs.b2"></li></ul></div></div>
-      <div class="row reveal"><div class="when" data-t="cf.when"></div><div><h3 data-t="cf.t"></h3><div class="org" data-t="cf.org"></div><ul><li><span data-t="cf.b1a"></span> <i data-t="cf.b1b"></i></li></ul></div></div>
-      <div class="row reveal"><div class="when" data-t="cert.eyebrow"></div><div><ul class="certs">
-        <li><span data-t="ce.1"></span><span class="y">2022</span></li><li><span data-t="ce.2"></span><span class="y">2020</span></li>
-        <li><span data-t="ce.3"></span><span class="y">2016</span></li><li><span data-t="ce.4"></span><span class="y">2014</span></li>
-        <li><span data-t="ce.5"></span><span class="y">2012</span></li></ul></div></div>
+      <div class="row reveal" data-b="e1"><div class="when" data-t="e1.when"></div><div><h3 data-t="e1.t"></h3><div class="org" data-t="e1.org"></div><ul><li><span data-t="e1.b1a"></span> <i data-t="e1.b1b"></i></li><li data-t="e1.b2"></li></ul></div></div>
+      <div class="row reveal" data-b="e2"><div class="when" data-t="e2.when"></div><div><h3 data-t="e2.t"></h3><div class="org" data-t="e2.org"></div><ul><li data-t="e2.b1"></li><li data-t="e2.b2"></li></ul></div></div>
     </div>
   </div>
 </section>
 
-<!-- IV · SKILLS -->
+<!-- IV · CERTIFICATIONS & CONFERENCES -->
+<section id="certs">
+  <div class="wrap">
+    <div class="sh"><span class="num">IV</span><span class="cap" data-t="ce2.eyebrow"></span></div>
+    <h2 data-t="ce2.title"></h2>
+    <div class="rows">
+      <div class="row reveal" data-b="cf"><div class="when" data-t="cf2.when"></div><div><h3 data-t="cf2.t"></h3><div class="org" data-t="cf2.org"></div><ul><li data-t="cf2.b1"></li></ul></div></div>
+      <div class="row reveal" data-b="certs"><div class="when" data-t="cert.eyebrow"></div><div><ul class="certs">
+        <li data-b="ce1"><span><span class="cn" data-t="k1.n"></span><span class="co" data-t="k1.o"></span></span><span class="y">2025</span></li>
+        <li data-b="ce2"><span><span class="cn" data-t="k2.n"></span><span class="co" data-t="k2.o"></span></span><span class="y">2025</span></li>
+        <li data-b="ce3"><span><span class="cn" data-t="k3.n"></span><span class="co" data-t="k3.o"></span></span><span class="y">2022</span></li>
+        <li data-b="ce4"><span><span class="cn" data-t="k4.n"></span><span class="co" data-t="k4.o"></span></span><span class="y">2020</span></li>
+        <li data-b="ce5"><span><span class="cn" data-t="k5.n"></span><span class="co" data-t="k5.o"></span></span><span class="y">2016</span></li>
+        <li data-b="ce6"><span><span class="cn" data-t="k6.n"></span><span class="co" data-t="k6.o"></span></span><span class="y">2014</span></li>
+        <li data-b="ce7"><span><span class="cn" data-t="k7.n"></span><span class="co" data-t="k7.o"></span></span><span class="y">2012</span></li>
+      </ul></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- V · SKILLS -->
 <section id="skills">
   <div class="wrap">
-    <div class="sh"><span class="num">IV</span><span class="cap" data-t="sw.eyebrow"></span></div>
+    <div class="sh"><span class="num">V</span><span class="cap" data-t="sw.eyebrow"></span></div>
     <h2 data-t="sw.title"></h2>
     <div class="cols3 reveal">
-      <div><h3 data-t="sw.c1"></h3><ul class="ltr" style="text-align:start"><li>AutoCAD · AutoCAD Arch.</li><li>Revit Architecture</li><li>3ds Max</li><li>Lumion</li></ul></div>
-      <div><h3 data-t="sw.c2"></h3><ul><li class="ltr">Adobe Photoshop</li><li class="ltr">Adobe Premiere Pro</li><li class="ltr">Microsoft Office</li><li data-t="sw.web"></li></ul></div>
-      <div><h3 data-t="sw.c3"></h3><ul>
-        <li><span data-t="fa.1"></span><span class="s" data-t="fa.1s"></span></li><li><span data-t="fa.2"></span><span class="s" data-t="fa.2s"></span></li>
-        <li><span data-t="fa.3"></span><span class="s" data-t="fa.3s"></span></li><li><span data-t="fa.4"></span><span class="s" data-t="fa.4s"></span></li>
-        <li><span data-t="fa.5"></span><span class="s" data-t="fa.5s"></span></li></ul></div>
+      <div data-b="sk-sw"><h3 data-t="sk2.swT"></h3><ul class="ltr" style="text-align:start"><li>Adobe Photoshop</li><li>Revit Architecture</li><li>AutoCAD · AutoCAD Architecture</li><li>3ds Max</li><li>Lumion</li><li>Adobe Premiere Pro</li><li>Microsoft Office</li></ul></div>
+      <div data-b="sk-ps"><h3 data-t="sk2.psT"></h3><ul><li data-t="sk2.1"></li><li data-t="sk2.2"></li><li data-t="sk2.3"></li><li data-t="sk2.4"></li><li data-t="sk2.5"></li><li data-t="sk2.6"></li><li data-t="sk2.7"></li><li data-t="sk2.8"></li></ul></div>
+      <div data-b="sk-lg"><h3 data-t="c.langsL"></h3><ul><li data-t="sk2.l1"></li><li data-t="sk2.l2"></li></ul></div>
     </div>
   </div>
 </section>
 
-<!-- V · PROJECTS -->
+<!-- VI · PROJECTS -->
 <section id="projects">
   <div class="wrap">
-    <div class="sh"><span class="num">V</span><span class="cap" data-t="pr.eyebrow"></span></div>
+    <div class="sh"><span class="num">VI</span><span class="cap" data-t="pr.eyebrow"></span></div>
     <h2 data-t="pr.title"></h2>
     <p class="lead" data-t="pr.lead"></p>
     <div class="pgrid" id="pgrid"></div>
   </div>
 </section>
 
-<!-- VI · SHOTS -->
+<!-- VII · SHOTS -->
 <section id="shots">
   <div class="wrap">
     <div class="sec-head"><div>
-      <div class="sh"><span class="num">VI</span><span class="cap" data-t="sh.eyebrow"></span></div>
+      <div class="sh"><span class="num">VII</span><span class="cap" data-t="sh.eyebrow"></span></div>
       <h2 data-t="sh.title"></h2><p class="lead" data-t="sh.lead"></p></div>
       <label class="btn edit-only"><span class="ui" data-ui="addPhotos"></span><input type="file" accept="image/*" multiple hidden id="shotsInput"></label>
     </div>
@@ -418,30 +469,37 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
   </div>
 </section>
 
-<!-- VII · PORTFOLIO -->
+<!-- VIII · PORTFOLIO -->
 <section id="portfolio">
   <div class="wrap">
-    <div class="sh"><span class="num">VII</span><span class="cap" data-t="bk.eyebrow"></span></div>
+    <div class="sh"><span class="num">VIII</span><span class="cap" data-t="bk.eyebrow"></span></div>
     <h2 data-t="bk.title"></h2>
     <p class="lead" data-t="bk.lead"></p>
-    <div class="book-zone">
-      <div class="book-stage"><div class="book closed-start" id="book"></div></div>
-      <div class="book-ctl"><button id="prevBtn" aria-label="previous">←</button><div class="count" id="pageCount"></div><button id="nextBtn" aria-label="next">→</button></div>
-    </div>
+  </div>
+  <div class="book-zone">
+    <div class="book-stage" id="stage"><div class="book" id="book"></div></div>
+    <div class="book-ctl"><button id="prevBtn" aria-label="previous">←</button><div class="count" id="pageCount"></div><button id="nextBtn" aria-label="next">→</button></div>
+  </div>
+  <div class="wrap">
     <div class="book-hint" data-t="bk.hint"></div>
     <div class="page-mgr">
-      <div class="r"><label class="btn solid"><span class="ui" data-ui="addPages"></span><input type="file" accept="image/*,application/pdf,.pdf" multiple hidden id="pagesInput"></label><button class="btn ui" data-ui="clearPages" id="clearPages"></button></div>
+      <div class="r">
+        <label class="btn solid"><span class="ui" data-ui="newPage"></span><input type="file" accept="image/*" multiple hidden id="newPageInput"></label>
+        <label class="btn"><span class="ui" data-ui="addPdf"></span><input type="file" accept="application/pdf,.pdf,image/*" multiple hidden id="pdfInput"></label>
+        <button class="btn ui" data-ui="clearPages" id="clearPages"></button>
+      </div>
       <p class="hint ui" data-ui="pagesHint"></p>
-      <div class="thumbs" id="thumbs"></div>
+      <div class="pm-list" id="pmList"></div>
+      <input type="file" accept="image/*" multiple hidden id="addToPageInput">
     </div>
   </div>
 </section>
 
-<!-- VIII · CONTACT -->
+<!-- IX · CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap split">
     <div class="reveal">
-      <div class="sh"><span class="num">VIII</span><span class="cap" data-t="ct.eyebrow"></span></div>
+      <div class="sh"><span class="num">IX</span><span class="cap" data-t="ct.eyebrow"></span></div>
       <h2 data-t="sec.contact"></h2>
       <p class="lead" data-t="ct.lead"></p>
     </div>
@@ -451,11 +509,12 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
       <span class="big" style="font-size:clamp(19px,2.2vw,26px);color:var(--ink2)" data-t="ct.city"></span>
       <div class="sh" style="margin:40px 0 0"><span class="cap" data-t="rf.eyebrow"></span></div>
       <div class="refs">
-        <div><b data-t="rf.1"></b><span data-t="rf.au"></span></div><div><b data-t="rf.2"></b><span data-t="rf.au"></span></div>
-        <div><b data-t="rf.3"></b><span data-t="rf.au"></span></div><div><b data-t="rf.4"></b><span data-t="rf.syn"></span></div>
-        <div><b data-t="rf.5"></b><span data-t="rf.fa"></span></div>
+        <div data-b="rf1"><b data-t="rf.1"></b><span data-t="rf.au"></span></div>
+        <div data-b="rf2"><b data-t="rf.2"></b><span data-t="rf.au"></span></div>
+        <div data-b="rf3"><b data-t="rf.3"></b><span data-t="rf.au"></span></div>
+        <div data-b="rf5"><b data-t="rf.5"></b><span data-t="rf.fa"></span></div>
       </div>
-      <p style="color:var(--mute);font-size:15px;margin-top:16px" data-t="rf.note"></p>
+      <p style="color:var(--mute);font-size:15px;margin-top:16px" data-t="rf2.note"></p>
     </div>
   </div>
 </section>
@@ -464,6 +523,16 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
 
 <button class="fab" id="fab"><span id="fabLabel"></span></button>
 
+<!-- floating text toolbar -->
+<div class="ttb" id="ttb">
+  <button data-a="minus" title="smaller">A−</button><span class="sz" id="ttbSize">100%</span><button data-a="plus" title="bigger">A+</button>
+  <span class="sep"></span>
+  <span id="ttbSw"></span><input type="color" id="ttbColor" title="color">
+  <span class="sep"></span>
+  <button data-a="reset" title="reset">↺</button>
+  <button data-a="hide" class="del" id="ttbHide"></button>
+</div>
+
 <div class="overlay lb" id="lightbox"><button class="x" data-close>×</button><img id="lbImg" alt=""><div class="c" id="lbCap"></div></div>
 <div class="overlay" id="projModal"><div class="modal"><button class="x" data-close>×</button><div id="pmBody"></div></div></div>
 <div class="overlay" id="editModal"><div class="modal"><button class="x" data-close>×</button><h3 id="emTitle"></h3><form class="form" id="editForm"></form></div></div>
@@ -471,88 +540,89 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
 
 <script>
 /* =====================================================================
-   1) DEFAULT TEXT (EN / AR). Edits made on the site are stored in
-      content.json as overrides, so this block never needs touching.
+   1) DEFAULT TEXT — from CV 2027 (English + Arabic versions).
+      Each language uses its own CV wording. "" = not shown in that language.
    ===================================================================== */
-const T = {
- "nav.about":["About","عنّي"],"nav.exp":["Experience","الخبرات"],"nav.skills":["Skills","المهارات"],"nav.projects":["Projects","المشاريع"],
+const T={
+ "nav.about":["About","عنّي"],"nav.exp":["Experience","الخبرات"],"nav.edu":["Education","التعليم"],"nav.projects":["Projects","المشاريع"],
  "nav.shots":["Shots","لقطات"],"nav.portfolio":["Portfolio","البورتفوليو"],"nav.contact":["Contact","تواصل"],
 
- "hero.eyebrow":["Architect · Teaching Assistant · Researcher","مهندسة معمارية · معيدة · باحثة"],
+ "h2.eyebrow":["Architect · Teaching Assistant","مهندسة معمارية · مدرس مساعد"],
  "hero.first":["Mennat Allah","منة الله"],"hero.last":["Arboud","عربود"],
- "hero.sub":["B.Sc. Architecture (2017) · M.Sc. (2023)","بكالوريوس العمارة (2017) · ماجستير (2023)"],
- "hero.lead":["Architect from Alexandria University with a research focus on energy-efficient residential façades in Egypt, balancing academic teaching with technical-office practice.",
-              "مهندسة معمارية من جامعة الإسكندرية، تركّز أبحاثها على واجهات المباني السكنية الموفّرة للطاقة في مصر، وتجمع بين التدريس الجامعي والعمل في المكتب الفني."],
+ "h2.sub":["B.Sc. Architecture (2017) · M.Sc.","بكالوريوس العمارة (2017) · ماجستير الهندسة المعمارية"],
+ "h2.lead":["Architect from Alexandria University, with research on reducing energy use through residential building façade materials and treatments in Egypt.",
+            "مهندسة معمارية من جامعة الإسكندرية، يتناول بحثها خفض استهلاك الطاقة من خلال مواد ومعالجات واجهات المباني السكنية في مصر."],
  "hero.cta1":["Open the portfolio","تصفّح البورتفوليو"],"hero.cta2":["View projects","شاهد المشاريع"],
- "st1.v":["3rd","الثالثة"],"st1.l":["Housing section, Class 2017","قسم الإسكان، دفعة 2017"],
- "st2.v":["7+","+7"],"st2.l":["Years in academia","سنوات في التدريس الجامعي"],
- "st3.v":["80.5%","80.5%"],"st3.l":["Very Good with Honors","جيد جدًا مع مرتبة الشرف"],
- "hero.tag":["Damanhour · Alexandria · Egypt","دمنهور · الإسكندرية · مصر"],
+ "s2.1v":["3rd","الثالثة"],"s2.1l":["Housing section, class 2017","شعبة الإسكان، دفعة 2017"],
+ "s2.2v":["2019 –","2019 –"],"s2.2l":["Teaching assistant","مدرس مساعد"],
+ "s2.3v":["80.5%","80.5%"],"s2.3l":["Very Good with Honors","جيد جدًا مع مرتبة الشرف"],
 
- "about.eyebrow":["Profile","نبذة"],"about.title":["About","عنّي"],
+ "about.eyebrow":["Profile","نبذة تعريفية"],"about.title":["About","عنّي"],
+ "c.phoneL":["Phone","موبايل"],"c.emailL":["Email","البريد"],"c.addrL":["Address","العنوان"],"c.langsL":["Languages","اللغات"],"c.dobL":["Born","تاريخ الميلاد"],
  "c.phone":["+20 109 242 5182","+20 109 242 5182"],"c.email":["mennaarboud@yahoo.com","mennaarboud@yahoo.com"],
  "c.addr":["Al-Safa Wal-Marwa St., Damanhour, Al-Beheira, Egypt","شارع الصفا والمروة، دمنهور، البحيرة، مصر"],
- "c.langs":["Arabic (native) · English (good)","العربية (اللغة الأم) · الإنجليزية (جيد)"],
- "about.p1":["A passionate architect with a B.Sc. in architectural engineering from Alexandria University, placing third in the housing section (class of 2017), and an M.Sc. from the same institution.",
-             "مهندسة معمارية شغوفة، حاصلة على بكالوريوس الهندسة المعمارية من جامعة الإسكندرية بترتيب الثالثة على قسم الإسكان (دفعة 2017)، وعلى درجة الماجستير من الجامعة نفسها."],
- "about.p2":["Alongside academic work, I have balanced teaching-assistant and technical-office engineering roles — reviewing construction submittals on a residential compound, preparing client presentations, and coordinating events for the Al-Beheira Engineers Syndicate. My master's research tested and evaluated current façade materials and treatment methods for residential buildings in Egypt, aiming to reduce energy use.",
-             "إلى جانب الدراسة الأكاديمية، جمعتُ بين العمل كمعيدة والعمل كمهندسة مكتب فني — من مراجعة مستندات التصميم لمشروع كمبوند سكني، إلى إعداد العروض التقديمية للعملاء، وتنسيق فعاليات نقابة المهندسين بالبحيرة. تناولت رسالة الماجستير اختبار وتقييم المواد وطرق المعالجة الحالية لواجهات المباني السكنية في مصر بهدف تقليل استهلاك الطاقة."],
- "about.p3":["What drives me is the point where design meets performance: buildings that are beautiful to live in and responsible in how they consume energy.",
-             "ما يحرّكني هو النقطة التي يلتقي فيها التصميم بالأداء: مبانٍ جميلة للعيش فيها، ومسؤولة في استهلاكها للطاقة."],
- "sk.1":["Communication","التواصل"],"sk.2":["Self-learning","التعلّم الذاتي"],"sk.3":["Adaptability","المرونة والتكيّف"],"sk.4":["Management","الإدارة"],
- "sk.5":["Critical thinking","التفكير النقدي"],"sk.6":["Creativity","الإبداع"],"sk.7":["Handling pressure","العمل تحت الضغط"],"sk.8":["Leadership","القيادة"],
+ "c2.langs":["Arabic (Mother Tongue) · English (Good)","العربية · الإنجليزية (جيد)"],
+ "c.dob":["22 Feb. 1995","22 فبراير 1995"],
+ "ab2.p1":["Passionate architect with a B.Sc. in architectural engineering from Alexandria University, placing third in the housing section (class 2017), and an M.Sc. from the same institution, with research on reducing energy use through residential building facade materials and treatments in Egypt.",
+           "مهندسة معمارية شغوفة، حاصلة على بكالوريوس الهندسة المعمارية من جامعة الإسكندرية، وحصلت على المركز الثالث في شعبة الإسكان (دفعة 2017)، وعلى درجة الماجستير من الجامعة نفسها، وتناول بحثها خفض استهلاك الطاقة من خلال مواد ومعالجات واجهات المباني السكنية في مصر."],
+ "ab2.p2":["Balanced academic pursuits with teaching assistant and technical office engineering roles, showcasing self-motivation, organization, and ability to handle pressure.",
+           "جمعت بين المسار الأكاديمي والعمل كمعيدة ومهندسة مكتب فني، مما يعكس الدافع الذاتي وحسن التنظيم والقدرة على العمل تحت الضغط."],
 
  "exp.eyebrow":["Career","المسيرة المهنية"],"exp.title":["Work Experience","الخبرات العملية"],
- "j1.when":["Sept 2019 — Present","سبتمبر 2019 — حتى الآن"],"j1.t":["Teaching Assistant","معيدة"],
- "j1.org":["Faculty of Engineering — Damanhour University · Alexandria National University · Alexandria University","كلية الهندسة — جامعة دمنهور · جامعة الإسكندرية الأهلية · جامعة الإسكندرية"],
- "j1.b1":["Architectural Department, Damanhour University.","قسم العمارة، جامعة دمنهور."],
- "j1.b2":["Mathematics & Physics Department (Damanhour, Alexandria National, and Alexandria University — PP & SSP).","قسم الرياضيات والفيزياء (جامعة دمنهور، جامعة الإسكندرية الأهلية، وجامعة الإسكندرية — برامج PP و SSP)."],
- "j2.when":["May 2018 — May 2019","مايو 2018 — مايو 2019"],"j2.t":["Technical Office Engineer","مهندسة مكتب فني"],
- "j2.org":["Adel Rizk Group for Consultants and Architecture","مجموعة عادل رزق للاستشارات والعمارة"],
- "j2.b1":["Worked on a residential compound project.","العمل على مشروع كمبوند سكني."],
- "j2.b2":["Reviewed construction project design submittals for accuracy.","مراجعة مستندات تصميم المشروع للتأكد من دقتها."],
- "j3.when":["Oct 2016 — Feb 2017","أكتوبر 2016 — فبراير 2017"],"j3.t":["Volunteer Coordinator","منسّقة متطوّعة"],
- "j3.org":["Al-Beheira Engineers Syndicate","نقابة المهندسين بالبحيرة"],
- "j3.b1":["Member of the youth and employment committee.","عضوة لجنة الشباب والتوظيف."],
- "j3.b2":["Coordinated and implemented special events for the syndicate.","تنسيق وتنفيذ الفعاليات الخاصة بالنقابة."],
- "j4.when":["Jul — Sept 2016","يوليو — سبتمبر 2016"],"j4.t":["Trainee Engineer","مهندسة متدرّبة"],
- "j4.org":["Architect Yahia Makki Office","مكتب المعماري يحيى مكي"],
- "j4.b1":["Aided in analyzing, designing and implementing solutions based on client parameters and needs.","المساعدة في تحليل وتصميم وتنفيذ الحلول وفق متطلبات العملاء واحتياجاتهم."],
- "j4.b2":["Assisted with client presentations using AutoCAD, Photoshop, 3ds Max and Microsoft Office.","المساعدة في إعداد العروض التقديمية باستخدام AutoCAD وPhotoshop و3ds Max وMicrosoft Office."],
- "j5.when":["Aug — Sept 2014","أغسطس — سبتمبر 2014"],"j5.t":["Trainee Engineer","مهندسة متدرّبة"],
- "j5.org":["Housing Directorate of Al-Beheira","مديرية الإسكان بالبحيرة"],
- "j5.b1":["Site experience on a primary-school renovation project.","خبرة موقع في مشروع ترميم مدرسة ابتدائية."],
+ "x1.when":["Sept. 2019 – Present","سبتمبر 2019 – حتى الآن"],"x1.t":["Teaching Assistant","مدرس مساعد"],
+ "x1.o1":["Faculty of Engineering, Damanhour University","كلية الهندسة، جامعة دمنهور"],
+ "x1.o1b1":["For Architectural Department: Working Drawings, Architectural Design, and Technical Systems.","لقسم الهندسة المعمارية: التصميمات التنفيذية، والتصميم المعماري، والأنظمة الفنية."],
+ "x1.o1b2":["For Mathematics and Physics Department: Engineering Drawing and AutoCAD.","لقسم الرياضيات والفيزياء: الرسم الهندسي والأوتوكاد (AutoCAD)."],
+ "x1.o2":["Faculty of Engineering, Alexandria National University","كلية الهندسة، جامعة الإسكندرية الأهلية"],
+ "x1.o2b1":["For Engineering Program: Engineering Drawing and AutoCAD.","للبرنامج الهندسي: الرسم الهندسي والأوتوكاد."],
+ "x1.o3":["Faculty of Engineering, Alexandria University","كلية الهندسة، جامعة الإسكندرية"],
+ "x1.o3b1":["For (General Program & Specialized Scientific Program): Engineering Drawing and AutoCAD.","للبرنامج العام والبرنامج العلمي المتخصص: الرسم الهندسي والأوتوكاد."],
+ "x2.when":["May 2018 – May 2019","مايو 2018 – مايو 2019"],"x2.t":["Technical Office Engineer","مهندسة مكتب فني"],
+ "x2.org":["“Adel Rizk Group” for Consultants and Architecture","مجموعة «عادل رزق» للاستشارات الهندسية"],
+ "x2.b1":["Worked on a residential compound project.","العمل على مشروع مجمع سكني \"مدينة المهندسين الذكية\" بالبحيرة."],
+ "x2.b2":["Reviewed construction project design submittals for accuracy.","إعداد التصميمات المعمارية وأعمال الحصر للمشروع."],
+ "x3.when":["Oct. 2016 – Feb. 2017","أكتوبر 2016 – فبراير 2017"],"x3.t":["Volunteer Coordinator","عمل تطوعي"],
+ "x3.org":["Al-Beheira Engineers Syndicate","نقابة المهندسين بالبحيرة"],
+ "x3.b1":["Member of the youth and employment committee.","عضو لجنة الشباب والتوظيف."],
+ "x3.b2":["Coordinated and implemented special events for the syndicate.","المشاركة في تنظيم الاجتماعات والندوات والأحداث التعريفية بالنقابة."],
+ "x4.when":["Jul. 2016 – Sept. 2016","يوليو 2016 – سبتمبر 2016"],"x4.t":["Trainee Engineer","تدريب هندسي (مكتب فني)"],
+ "x4.org":["Architect “Yahia Makki” Office","مكتب المهندس المعماري «يحيى مكي»"],
+ "x4.b1":["Aided in analyzing, designing and implementing solutions based on provided customer parameters and needs.","إعداد التصميمات المعمارية والرسومات التنفيذية للموقع."],
+ "x4.b2":["Assisted with preparation of client presentations using AutoCAD, Photoshop, 3ds Max and Microsoft Office.",""],
+ "x5.when":["Aug. 2014 – Sept. 2014","أغسطس 2014 – سبتمبر 2014"],"x5.t":["Trainee Engineer","تدريب (موقع)"],
+ "x5.org":["Housing Directorate of Al-Beheira","مديرية الإسكان بالبحيرة"],
+ "x5.b1":["Site experience on a project (primary school renovation project).","مشروع ترميم مدرسة ابتدائية."],
 
- "edu.eyebrow":["Education","التعليم"],"sec.edu":["Education & Research","التعليم والأبحاث"],"sec.contact":["Let's build something together.","لنبنِ شيئًا معًا."],
- "ms.when":["2018 — 2023","2018 — 2023"],"ms.t":["Master of Science","ماجستير العلوم الهندسية"],
- "ms.org":["Architectural Dept., Faculty of Engineering, Alexandria University","قسم العمارة، كلية الهندسة، جامعة الإسكندرية"],
- "ms.b1a":["Thesis:","عنوان الرسالة:"],
- "ms.b1b":["Testing and evaluating current materials and treatment methods of residential building façades in Egypt, to achieve less energy use.","اختبار وتقييم المواد وطرق المعالجة الحالية لواجهات المباني السكنية في مصر لتحقيق استهلاك أقل للطاقة."],
- "ms.b2":["Supervisors: Prof. Dr. Ibrahim Maarouf, Dr. Mai Abdo.","إشراف: أ.د. إبراهيم معروف، د. مي عبده."],
- "bs.when":["2012 — 2017","2012 — 2017"],"bs.t":["Bachelor of Science","بكالوريوس الهندسة المعمارية"],
- "bs.org":["Architectural Dept., Faculty of Engineering, Alexandria University","قسم العمارة، كلية الهندسة، جامعة الإسكندرية"],
- "bs.b1":["Total rate: Very Good with Honors (80.5%).","التقدير العام: جيد جدًا مع مرتبة الشرف (80.5%)."],
- "bs.b2":["Graduation project: Excellent.","مشروع التخرج: امتياز."],
- "res.eyebrow":["Research & Conferences","الأبحاث والمؤتمرات"],
- "cf.when":["Dec 2021","ديسمبر 2021"],"cf.t":["RETBE'21","مؤتمر RETBE'21"],
- "cf.org":["12th International Conference — Role of Engineering towards Better Environment, Alexandria University","المؤتمر الدولي الثاني عشر «دور الهندسة نحو بيئة أفضل» — جامعة الإسكندرية"],
- "cf.b1a":["Research paper:","ورقة بحثية بعنوان:"],
- "cf.b1b":["An Analytical Study of Contemporary Materials and Strategies Used for Government Affordable Housing Envelopes in Egypt, to Improve the Efficiency of Building Performance.","دراسة تحليلية للمواد والاستراتيجيات المعاصرة المستخدمة في أغلفة مباني الإسكان الحكومي منخفض التكلفة في مصر، لتحسين كفاءة أداء المبنى."],
- "cert.eyebrow":["Certifications","الشهادات"],
- "ce.1":["Sustainable Development — Al-Beheira Engineers Syndicate","التنمية المستدامة — نقابة المهندسين بالبحيرة"],
- "ce.2":["Web Development — MCIT-affiliated online course","تطوير الويب — دورة أونلاين تابعة لوزارة الاتصالات وتكنولوجيا المعلومات"],
- "ce.3":["Revit Architecture — Al-Beheira Engineers Syndicate","Revit Architecture — نقابة المهندسين بالبحيرة"],
- "ce.4":["3ds Max — Al-Beheira Engineers Syndicate","3ds Max — نقابة المهندسين بالبحيرة"],
- "ce.5":["AutoCAD — Faculty of Engineering, Alexandria University","AutoCAD — كلية الهندسة، جامعة الإسكندرية"],
+ "edu.eyebrow":["Education","التعليم"],"ed2.title":["Education","التعليم"],
+ "e1.when":["2018 – 2023","2018 – 2023"],"e1.t":["Master of Science","ماجستير العلوم الهندسية"],
+ "e1.org":["Architectural Department, Faculty of Engineering, Alexandria University","قسم الهندسة المعمارية، كلية الهندسة، جامعة الإسكندرية"],
+ "e1.b1a":["Thesis Title:","عنوان الرسالة:"],
+ "e1.b1b":["“Testing and evaluating current materials and treatment methods of residential building facades in Egypt, to achieve less energy use”","«اختبار وتقييم المواد وأساليب المعالجة الحالية لواجهات المباني السكنية في مصر لتحقيق أقل استهلاك للطاقة»"],
+ "e1.b2":["Supervisors: Prof. Dr. Ibrahim Maarouf, Dr. Mai Abdo","إشراف: أ.د. إبراهيم معروف، د. مي عبده"],
+ "e2.when":["2012 – 2017","2012 – 2017"],"e2.t":["Bachelor of Science","بكالوريوس العلوم الهندسية"],
+ "e2.org":["Architectural Department, Faculty of Engineering, Alexandria University","قسم الهندسة المعمارية، كلية الهندسة، جامعة الإسكندرية"],
+ "e2.b1":["Overall Grade: Very Good with Honors (80.5%)","التقدير العام: جيد جدًا مع مرتبة الشرف – 80.5%"],
+ "e2.b2":["Graduation Project Grade: Excellent","تقدير مشروع التخرج: امتياز"],
+
+ "ce2.eyebrow":["Certifications & Conferences","الشهادات والمؤتمرات"],"ce2.title":["Certifications & Publications","الشهادات والأبحاث المنشورة"],
+ "cf2.when":["Dec. 2021","ديسمبر 2021"],"cf2.t":["RETBE'21","RETBE'21"],
+ "cf2.org":["Faculty of Engineering, Alexandria University","كلية الهندسة، جامعة الإسكندرية"],
+ "cf2.b1":["Participated in the 12th International Conference “Role of Engineering towards Better Environment” RETBE'21, with a research paper entitled “An Analytical Study of Contemporary Materials and Strategies Used for Government Affordable Housing Envelopes in Egypt, To Improve the Efficiency of Building Performance”.",
+           "المشاركة في المؤتمر الدولي الثاني عشر «Role of Engineering towards Better Environment» RETBE'21، بورقة بحثية بعنوان: “An Analytical Study of Contemporary Materials and Strategies Used for Government Affordable Housing Envelopes in Egypt, To Improve the Efficiency of Building Performance”."],
+ "cert.eyebrow":["Certifications","الشهادات والدورات"],
+ "k1.n":["Project Management (The Pyramids) Workshop","ورشة إدارة المشروعات"],"k1.o":["Portolearn and the Ministry of Communications and Information Technology (24 PDUs)","Portolearn ووزارة الاتصالات وتكنولوجيا المعلومات (24 PDUs)"],
+ "k2.n":["Women Lead in Egyptian Governorates Training Program","برنامج تدريبي «المرأة تقود في المحافظات المصرية»"],"k2.o":["National Training Academy","الأكاديمية الوطنية للتدريب"],
+ "k3.n":["Sustainable Development","دورة تنمية مستدامة"],"k3.o":["Al-Beheira Engineers Syndicate","نقابة المهندسين بالبحيرة"],
+ "k4.n":["Web Development","تطوير صفحات الإنترنت"],"k4.o":["Online course affiliated with the Ministry of Communications and Information Technology","دورة عبر الإنترنت تابعة لوزارة الاتصالات وتكنولوجيا المعلومات"],
+ "k5.n":["Revit Architecture","Revit Architecture"],"k5.o":["Al-Beheira Engineers Syndicate","نقابة المهندسين بالبحيرة"],
+ "k6.n":["3ds Max","3DS MAX"],"k6.o":["Al-Beheira Engineers Syndicate","نقابة المهندسين بالبحيرة"],
+ "k7.n":["AutoCAD","AUTOCAD"],"k7.o":["Faculty of Engineering, Alexandria University","كلية الهندسة، جامعة الإسكندرية"],
 
  "sw.eyebrow":["Toolbox","الأدوات"],"sw.title":["Software & Skills","البرامج والمهارات"],
- "sw.c1":["Modelling & Drafting","الرسم والنمذجة"],"sw.c2":["Visualisation & Media","الإظهار والوسائط"],"sw.c3":["Focus Areas","مجالات التركيز"],
- "sw.web":["Web fundamentals (HTML/CSS)","أساسيات الويب (HTML/CSS)"],
- "fa.1":["Residential & affordable housing","الإسكان والإسكان الميسّر"],"fa.1s":["Design","تصميم"],
- "fa.2":["Façade materials & treatments","مواد ومعالجات الواجهات"],"fa.2s":["Research","بحث"],
- "fa.3":["Building energy performance","أداء المباني في استهلاك الطاقة"],"fa.3s":["Research","بحث"],
- "fa.4":["Design submittal review","مراجعة مستندات التصميم"],"fa.4s":["Technical office","مكتب فني"],
- "fa.5":["Architectural education","التعليم المعماري"],"fa.5s":["Teaching","تدريس"],
+ "sk2.swT":["Software","البرامج"],"sk2.psT":["Personal Skills","المهارات الشخصية"],
+ "sk2.1":["Communication","التواصل"],"sk2.2":["Self-Learning","التعلم الذاتي"],"sk2.3":["Adaptability","القدرة على التكيف"],"sk2.4":["Management","الإدارة"],
+ "sk2.5":["Critical Thinking","التفكير النقدي"],"sk2.6":["Creativity","الإبداع"],"sk2.7":["Handling Pressure","العمل تحت الضغط"],"sk2.8":["Leadership","القيادة"],
+ "sk2.l1":["Arabic — Mother Tongue","العربية"],"sk2.l2":["English — Good","الإنجليزية (جيد)"],
 
  "pr.eyebrow":["Selected work","أعمال مختارة"],"pr.title":["Projects","المشاريع"],
  "pr.lead":["Academic, competition and professional work. Click any project for details.","أعمال أكاديمية ومسابقات ومشاريع مهنية. اضغط على أي مشروع لعرض التفاصيل."],
@@ -562,36 +632,39 @@ const T = {
  "bk.lead":["Browse the full portfolio as a book — click a page, swipe, or use the arrow keys.","تصفّح البورتفوليو كاملًا ككتاب — اضغط على الصفحة، أو اسحب، أو استخدم الأسهم."],
  "bk.hint":["← → keys · click a page · swipe on touch","الأسهم ← → · اضغط على الصفحة · اسحب باللمس"],
 
- "ct.eyebrow":["Get in touch","تواصل معي"],"ct.h1":["Let's build","لنبنِ"],"ct.h2":["something","شيئًا"],"ct.h3":["together.","معًا."],
+ "ct.eyebrow":["Get in touch","تواصل معي"],"sec.contact":["Let's build something together.","لنبنِ شيئًا معًا."],
  "ct.lead":["Open to architectural collaborations, research partnerships, and teaching opportunities.","متاحة للتعاون في المشاريع المعمارية، والشراكات البحثية، وفرص التدريس."],
  "ct.city":["Damanhour, Al-Beheira, Egypt","دمنهور، البحيرة، مصر"],
  "rf.eyebrow":["References","المراجع"],
  "rf.1":["Prof. Dr. Ibrahim Maarouf","أ.د. إبراهيم معروف"],"rf.2":["Dr. Mai Abdo","د. مي عبده"],"rf.3":["Dr. Mohamed Abdelgawad","د. محمد عبد الجواد"],
- "rf.4":["Eng. AlHatem Omran","م. الحاتم عمران"],"rf.5":["Eng. Mohamed Adel Rizk","م. محمد عادل رزق"],
+ "rf.5":["Eng. Mohamed Adel Rizk","م. محمد عادل رزق"],
  "rf.au":["Faculty of Engineering, Alexandria University","كلية الهندسة، جامعة الإسكندرية"],
- "rf.syn":["Al-Beheira Engineers Syndicate","نقابة المهندسين بالبحيرة"],
  "rf.fa":["Faculty of Fine Arts, Alexandria University","كلية الفنون الجميلة، جامعة الإسكندرية"],
- "rf.note":["Contact details available upon request.","بيانات التواصل متاحة عند الطلب."],
- "ft.name":["Mennat Allah Mohammed Arboud","منة الله محمد عربود"],"ft.role":["Architect","مهندسة معمارية"],
+ "rf2.note":["All contacts are available upon request.","جميع بيانات التواصل متاحة عند الطلب."],
+ "ft.name":["Mennat Allah Mohammed Arboud","منة الله محمد عربود"],
 };
-
-Object.assign(T,{"c.addrL":["Address","العنوان"],"c.langsL":["Languages","اللغات"]});
 
 const UI={
   edit:["Edit site","تعديل الموقع"], done:["Done","إنهاء التعديل"],
-  barMsg:["Editing the ENGLISH version — click any outlined text to change it.","أنتِ تعدّلين النسخة العربية — اضغطي على أي نص محدّد لتعديله."],
+  barMsg:["Editing the ENGLISH version — click any outlined text to change, resize, recolor or delete it.","أنتِ تعدّلين النسخة العربية — اضغطي على أي نص لتعديله أو تكبيره أو تغيير لونه أو حذفه."],
   restore:["Restore original text","استرجاع النصوص الأصلية"], logout:["Log out","تسجيل الخروج"],
   saving:["Saving…","جارٍ الحفظ…"], saved:["Saved ✓ live in ~1 min","تم الحفظ ✓ يظهر للزوار خلال دقيقة"], failed:["Not saved — check connection","لم يُحفظ — تأكدي من الاتصال"],
   addProject:["Add project","إضافة مشروع"], editBtn:["Edit","تعديل"], del:["Delete","حذف"],
-  addPhotos:["+ Add photos","+ إضافة صور"], addPages:["+ Add pages (PDF or images)","+ إضافة صفحات (PDF أو صور)"], reading:["Reading PDF page","جارٍ قراءة صفحة"], pdfFail:["Couldn't read this PDF","تعذّرت قراءة ملف الـ PDF"], clearPages:["Remove all pages","حذف كل الصفحات"],
-  pagesHint:["Upload your portfolio PDF and it will be split into pages automatically — or upload page images in order.","ارفعي ملف البورتفوليو PDF وهيتقسّم صفحات تلقائيًا — أو ارفعي صور الصفحات بالترتيب."],
+  addPhotos:["+ Add photos","+ إضافة صور"],
+  newPage:["+ New page with images","+ صفحة جديدة بصور"], addPdf:["+ Pages from PDF (or one image per page)","+ صفحات من PDF (أو صفحة لكل صورة)"],
+  clearPages:["Remove all pages","حذف كل الصفحات"],
+  pagesHint:["“New page” puts all the images you pick on one page. Every image is fitted inside the page automatically; add an optional caption under each one.","«صفحة جديدة» بتحط كل الصور اللي تختاريها في صفحة واحدة. كل صورة بتتظبط جوه الصفحة تلقائيًا، وتقدري تكتبي تعليق اختياري تحت كل صورة."],
+  page:["Page","صفحة"], addImg:["+ Add image to this page","+ إضافة صورة للصفحة دي"], fullPage:["No margins","بدون هوامش"],
+  capEn:["Caption (English, optional)","التعليق بالإنجليزي (اختياري)"], capAr:["Caption (Arabic, optional)","التعليق بالعربي (اختياري)"],
+  reading:["Reading PDF page","جارٍ قراءة صفحة"], pdfFail:["Couldn't read this PDF","تعذّرت قراءة ملف الـ PDF"],
   cover:["Cover","الغلاف"], back:["Back cover","الغلاف الخلفي"],
   fTitle:["Title","العنوان"], fType:["Category","التصنيف"], fYear:["Year","السنة"], fLoc:["Location","الموقع"], fDesc:["Description","الوصف"], fCap:["Caption","التعليق"],
   fImg:["Click to choose a cover image","اضغطي لاختيار صورة الغلاف"], fImgOk:["Image ready — click to change","الصورة جاهزة — اضغطي للتغيير"],
   save:["Save","حفظ"], newProject:["New project","مشروع جديد"], editProject:["Edit project","تعديل المشروع"], editShot:["Edit caption","تعديل التعليق"],
   uploading:["Uploading…","جارٍ الرفع…"], uploaded:["Uploaded ✓","تم الرفع ✓"], uploadFail:["Upload failed","فشل الرفع"],
   confirm:["Click again to confirm","اضغطي مرة أخرى للتأكيد"], enLbl:["English","بالإنجليزي"], arLbl:["Arabic","بالعربي"],
-  loginT:["Owner login","دخول صاحبة الموقع"], login:["Log in","دخول"],
+  hideText:["Delete text","حذف النص"], showText:["Show text","إظهار النص"], hideBlock:["Hide","إخفاء"], showBlock:["Show","إظهار"],
+  loginT:["Owner login","دخول صاحبة الموقع"],
   repo:["Repository (username/repo-name)","المستودع (اسم-المستخدم/اسم-المستودع)"], token:["GitHub access token","رمز الوصول من GitHub (Token)"],
   loginHelp:["The token stays only on this device. Create it at github.com → Settings → Developer settings → Fine-grained tokens, for this repository only, with “Contents: Read and write”.","الرمز بيتحفظ على جهازك ده بس. اعمليه من github.com ← Settings ← Developer settings ← Fine-grained tokens، للمستودع ده بس، بصلاحية Contents: Read and write."],
   loginBad:["Couldn't log in — check the repository name and token.","تعذّر الدخول — راجعي اسم المستودع والرمز."], loginOk:["Logged in ✓","تم الدخول ✓"],
@@ -629,14 +702,16 @@ const BAKED = {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let lang="en"; const li=()=>lang==="ar"?1:0; const ui=k=>UI[k][li()];
 const L=o=>o==null?"":typeof o==="string"?o:(o[lang]||o.en||o.ar||"");
+const Lx=o=>o&&typeof o==="object"?(o[lang]||""):""; // exact language only (captions)
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2800)};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"];
-const previews={}; // freshly uploaded images, shown before GitHub Pages finishes publishing
+const previews={};
 const okPath=p=>typeof p==="string"&&/^uploads\/[A-Za-z0-9._-]+$/.test(p);
 const assetURL=p=>okPath(p)?(previews[p]||p):null;
+const okColor=c=>typeof c==="string"&&/^#[0-9a-fA-F]{6}$/.test(c);
 
 function svgURI(s){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}
 function phArt(kind,w=800,h=600){
@@ -654,45 +729,80 @@ function phArt(kind,w=800,h=600){
   };
   return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#1a1a1a"/><g fill="none" stroke="${st}" stroke-width="2" transform="translate(0,${(h-600)/2})">${S[kind]||S.blank}</g></svg>`);
 }
-function samplePage(i,n){
-  let b="";
-  if(i===0) b=`<rect width="600" height="816" fill="#111"/><rect x="50" y="50" width="500" height="716" fill="none" stroke="#CFAE68" stroke-width="2"/><text x="300" y="360" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="58" fill="#F3F1EC">Portfolio</text><text x="300" y="410" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="15" letter-spacing="6" fill="#CFAE68">MENNAT ALLAH ARBOUD</text>`;
-  else if(i===n-1) b=`<rect width="600" height="816" fill="#111"/><text x="300" y="400" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-weight="700" font-size="34" fill="#CFAE68">Thank you</text>`;
-  else b=`<text x="60" y="96" font-family="Cinzel,serif" font-weight="700" font-size="14" letter-spacing="4" fill="#9a7b3e">PROJECT ${ROMAN[Math.ceil(i/2)-1]}</text><text x="60" y="150" font-family="Playfair Display,serif" font-weight="700" font-size="36" fill="#111">${i%2?"Concept &amp; Site":"Plans &amp; Sections"}</text><rect x="60" y="190" width="480" height="300" fill="#e7e4dd"/><g fill="none" stroke="#111" stroke-width="2">${i%2?`<path d="M120 450 L300 250 L480 450Z"/>`:`<rect x="120" y="230" width="360" height="220"/><path d="M120 340H480M300 230V450"/>`}</g>${[0,1,2,3,4].map(k=>`<rect x="60" y="${530+k*24}" width="${480-(k*53)%200}" height="7" fill="#d6d2c9"/>`).join("")}`;
-  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 816"><rect width="600" height="816" fill="#f6f4ef"/>${b}</svg>`);
+/* sample portfolio (shown until real pages are added) */
+function sImg(w,h,shape){
+  const body={tri:`<path d="M${w*.15} ${h*.82} L${w*.5} ${h*.2} L${w*.85} ${h*.82}Z"/>`,rect:`<rect x="${w*.18}" y="${h*.2}" width="${w*.64}" height="${h*.6}"/><path d="M${w*.18} ${h*.5}H${w*.82}"/>`,circ:`<circle cx="${w/2}" cy="${h/2}" r="${Math.min(w,h)*.3}"/>`}[shape];
+  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#e3e0d8"/><g fill="none" stroke="#6b675f" stroke-width="${Math.max(w,h)*.006}">${body}</g></svg>`);
 }
-const SAMPLE_PAGES=Array.from({length:10},(_,i)=>samplePage(i,10));
-const BLANK_PAGE=svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 816"><rect width="600" height="816" fill="#f6f4ef"/></svg>`);
+const COVER=svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1414 1000"><rect width="1414" height="1000" fill="#111"/><rect x="50" y="50" width="1314" height="900" fill="none" stroke="#CFAE68" stroke-width="3"/><text x="707" y="470" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="110" fill="#F3F1EC">Portfolio</text><text x="707" y="560" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="30" letter-spacing="10" fill="#CFAE68">MENNAT ALLAH ARBOUD</text></svg>`);
+const BACKC=svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1414 1000"><rect width="1414" height="1000" fill="#111"/><text x="707" y="520" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-weight="700" font-size="64" fill="#CFAE68">Thank you</text></svg>`);
+const c2=(en,ar)=>({en,ar});
+const SAMPLE_PAGES=[
+  {full:true,items:[{src:COVER}]},
+  {items:[{src:sImg(1600,900,"tri"),cap:c2("Sample — one wide image fitted to the page","مثال — صورة عريضة متظبطة على الصفحة")}]},
+  {items:[{src:sImg(800,1100,"rect"),cap:c2("Plan","مسقط")},{src:sImg(800,1100,"circ"),cap:c2("Section","قطاع")}]},
+  {items:[{src:sImg(1200,900,"tri"),cap:c2("Main view","المنظور الرئيسي")},{src:sImg(900,600,"rect")},{src:sImg(900,600,"circ")}]},
+  {items:[{src:sImg(900,600,"rect")},{src:sImg(900,600,"tri")},{src:sImg(900,600,"circ")},{src:sImg(900,600,"rect")}]},
+  {full:true,items:[{src:BACKC}]},
+];
 
 /* =====================================================================
    4) STATE
    ===================================================================== */
-const S={text:{...BAKED.text},projects:BAKED.projects,shots:BAKED.shots,pages:BAKED.pages};
+const S={text:{...BAKED.text},style:{},projects:BAKED.projects,shots:BAKED.shots,pages:null};
 let editing=false;
 
+function cleanPages(v){
+  if(!Array.isArray(v)) return null;
+  return v.map(pg=>{
+    if(okPath(pg)) return {id:uid(),full:true,items:[{img:pg,cap:{en:"",ar:""}}]};   // old format: one image per page
+    if(pg&&typeof pg==="object"&&Array.isArray(pg.items)) return {id:typeof pg.id==="string"?pg.id:uid(),full:!!pg.full,
+      items:pg.items.filter(it=>it&&okPath(it.img)).map(it=>({img:it.img,cap:{en:String(it.cap&&it.cap.en||""),ar:String(it.cap&&it.cap.ar||"")}}))};
+    return null;
+  }).filter(Boolean);
+}
 function clean(c){
   const items=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):null;
-  return { text:(c&&c.text&&typeof c.text==="object")?c.text:{}, projects:items(c&&c.projects)||BAKED.projects,
-           shots:items(c&&c.shots)||BAKED.shots, pages:Array.isArray(c&&c.pages)?c.pages.filter(okPath):null };
+  return { text:(c&&c.text&&typeof c.text==="object")?c.text:{}, style:(c&&c.style&&typeof c.style==="object")?c.style:{},
+           projects:items(c&&c.projects)||BAKED.projects, shots:items(c&&c.shots)||BAKED.shots, pages:cleanPages(c&&c.pages) };
 }
 function applyContent(c){ Object.assign(S,clean(c)); applyText(); renderProjects(); renderShots(); buildBook(); }
 
 /* =====================================================================
-   5) TEXT & LANGUAGE
+   5) TEXT, LANGUAGE & STYLES
    ===================================================================== */
-function textFor(k){ const o=S.text[k]; if(o&&typeof o[lang]==="string"&&o[lang].trim()) return o[lang]; const d=T[k]; return d?d[li()]:""; }
+function textFor(k){ const o=S.text[k]; if(o&&typeof o[lang]==="string") return o[lang]; const d=T[k]; return d?d[li()]:""; }
 function applyText(){
-  $$("[data-t]").forEach(el=>{ if(document.activeElement!==el) el.textContent=textFor(el.dataset.t); });
+  $$("[data-t]").forEach(el=>{ if(document.activeElement!==el) el.textContent=textFor(el.dataset.t); el.classList.toggle("t-empty",!el.textContent.trim()); });
   $$(".ui[data-ui]").forEach(el=>el.textContent=ui(el.dataset.ui));
   $("#fabLabel").textContent=editing?ui("done"):"✎ "+ui("edit");
   $("#ebMsg").textContent=ui("barMsg"); $("#ebRestore").textContent=ui("restore"); $("#ebLogout").textContent=ui("logout");
+  applyStyles();
 }
+function applyStyles(){
+  $$("[data-t]").forEach(el=>{
+    const st=S.style[el.dataset.t]||{};
+    el.style.color=okColor(st.color)?st.color:"";
+    el.classList.toggle("t-hidden",!!st.hidden);
+    el.style.fontSize="";
+  });
+  // font sizes are relative to each element's own design size
+  $$("[data-t]").forEach(el=>{ const k=+((S.style[el.dataset.t]||{}).size)||1; if(k!==1&&k>=.4&&k<=3){ const base=parseFloat(getComputedStyle(el).fontSize); el.style.fontSize=(base*k).toFixed(1)+"px"; } });
+  $$("[data-b]").forEach(el=>{
+    const hidden=!!(S.style["b:"+el.dataset.b]||{}).hidden; el.classList.toggle("b-hidden",hidden);
+    let b=el.querySelector(":scope > .bh"); if(!b){ b=mk("button","bh"); b.type="button"; b.onclick=e=>{e.stopPropagation();toggleBlock(el.dataset.b)}; el.append(b); }
+    b.textContent=hidden?"＋ "+ui("showBlock"):"× "+ui("hideBlock");
+  });
+}
+function toggleBlock(id){ const k="b:"+id; const st={...(S.style[k]||{})}; st.hidden=!st.hidden; S.style={...S.style,[k]:st}; applyStyles(); queueSave(); }
+let rsz; window.addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(()=>{applyStyles();const m=bookMode();if(m!==curMode)buildBook()},200)});
+
 function setLang(l){
   lang=l==="ar"?"ar":"en"; ls.set("menna-lang",lang);
   document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   document.title=lang==="ar"?"منة الله عربود — مهندسة معمارية":"Mennat Allah Arboud — Architect";
   $$("#langSw button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
-  applyText(); renderProjects(); renderShots(); updateCount();
+  applyText(); renderProjects(); renderShots(); buildBook();
 }
 $$("#langSw button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 $$("[data-pick]").forEach(b=>b.onclick=()=>{setLang(b.dataset.pick);$("#splash").classList.remove("show")});
@@ -740,47 +850,101 @@ function renderShots(){
 }
 
 /* =====================================================================
-   8) FLIPBOOK
+   8) LANDSCAPE FLIPBOOK — spread on wide screens, single page on phones
    ===================================================================== */
-let cur=0;
-const pageSrcs=()=>(S.pages&&S.pages.length)?S.pages.map(p=>assetURL(p)||BLANK_PAGE):SAMPLE_PAGES;
-function buildBook(){
-  const b=$("#book"); b.replaceChildren(); const pg=[...pageSrcs()]; if(pg.length%2) pg.push(BLANK_PAGE);
-  const n=pg.length/2;
-  for(let s=0;s<n;s++){
-    const el=mk("div","sheet");
-    [["front",s*2],["back",s*2+1]].forEach(([side,i])=>{const f=mk("div","face "+side);const im=mk("img");im.src=pg[i];im.alt="page "+(i+1);f.append(im,mk("span","pageno",String(i+1)));el.append(f)});
-    el.onclick=()=>goTo(s<cur?s:s+1); b.append(el);
+let cur=0, curMode=null;
+const bookMode=()=>window.innerWidth<900?"single":"spread";
+const pagesNow=()=>(S.pages&&S.pages.length)?S.pages:SAMPLE_PAGES;
+function renderPage(pg,num){
+  const items=(pg&&pg.items)||[]; const n=items.length;
+  const d=mk("div","pg "+(n>6?"nmany":"n"+Math.max(1,n))+(pg&&pg.full?" full":""));
+  items.forEach(it=>{
+    const f=mk("figure"); const im=mk("img"); im.src=assetURL(it.img)||it.src||""; im.alt=""; im.loading="lazy"; im.draggable=false; f.append(im);
+    const cap=Lx(it.cap); if(cap) f.append(mk("figcaption",null,cap));
+    d.append(f);
+  });
+  const w=mk("div"); w.style.cssText="position:absolute;inset:0"; w.append(d); if(num) w.append(mk("span","pageno",String(num)));
+  return w;
+}
+function buildBook(skipPM){
+  const b=$("#book"), stage=$("#stage"); b.replaceChildren();
+  curMode=bookMode(); const single=curMode==="single";
+  b.classList.toggle("single",single); stage.classList.toggle("single",single);
+  const pages=[...pagesNow()];
+  if(single){
+    pages.forEach((pg,i)=>{ const el=mk("div","sheet"); const f=mk("div","face front"); f.append(renderPage(pg,i+1)); el.append(f); el.onclick=()=>goTo(cur+1); b.append(el); });
+  } else {
+    if(pages.length%2) pages.push({items:[]});
+    for(let s=0;s<pages.length/2;s++){
+      const el=mk("div","sheet");
+      [["front",s*2],["back",s*2+1]].forEach(([side,i])=>{ const f=mk("div","face "+side); f.append(renderPage(pages[i],i+1)); el.append(f); });
+      el.onclick=()=>goTo(s<cur?s:s+1); b.append(el);
+    }
   }
-  cur=Math.min(cur,n); goTo(cur); renderThumbs();
+  goTo(Math.min(cur,maxPos())); if(!skipPM) renderPM();
 }
+function maxPos(){ const t=$$(".sheet").length; return curMode==="single"?Math.max(0,t-1):t; }
 function goTo(n){
-  const sh=$$(".sheet"),t=sh.length; n=Math.max(0,Math.min(t,n)); cur=n;
-  sh.forEach((s,i)=>{s.classList.toggle("flipped",i<n);s.style.zIndex=i<n?i+1:t-i+1});
-  const b=$("#book"); b.classList.toggle("closed-start",n===0); b.classList.toggle("closed-end",n===t&&t>0); updateCount();
+  const sh=$$(".sheet"),t=sh.length; n=Math.max(0,Math.min(maxPos(),n)); cur=n;
+  sh.forEach((s,i)=>{ s.classList.toggle("flipped",i<n); s.style.zIndex=i<n?i+1:t-i+1; });
+  const b=$("#book");
+  if(curMode==="single"){ b.classList.remove("closed-start","closed-end"); }
+  else { b.classList.toggle("closed-start",n===0); b.classList.toggle("closed-end",n===t&&t>0); }
+  updateCount();
 }
-function updateCount(){const t=$$(".sheet").length;$("#pageCount").textContent=cur===0?ui("cover"):cur===t?ui("back"):`${cur*2}–${cur*2+1} / ${t*2}`}
+function updateCount(){
+  const t=$$(".sheet").length, c=$("#pageCount");
+  if(curMode==="single") c.textContent=`${cur+1} / ${t}`;
+  else c.textContent=cur===0?ui("cover"):cur===t?ui("back"):`${cur*2}–${cur*2+1} / ${t*2}`;
+}
 $("#prevBtn").onclick=()=>goTo(cur-1); $("#nextBtn").onclick=()=>goTo(cur+1);
 document.addEventListener("keydown",e=>{
   const a=document.activeElement; if(a&&(a.isContentEditable||/INPUT|TEXTAREA/.test(a.tagName)))return;
   if(e.key==="ArrowRight")goTo(cur+1); if(e.key==="ArrowLeft")goTo(cur-1);
   if(e.key==="Escape")$$(".overlay").forEach(o=>o.classList.remove("show"));
 });
-let sx=null; const stage=$(".book-stage");
+let sx=null; const stage=$("#stage");
 stage.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
 stage.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)goTo(cur+(dx<0?1:-1));sx=null});
-function renderThumbs(){
-  const t=$("#thumbs"); t.replaceChildren(); const ps=S.pages||[];
-  ps.forEach((p,i)=>{
-    const d=mk("div","th"); const im=mk("img"); im.src=assetURL(p)||BLANK_PAGE; d.append(im,mk("span","n",String(i+1)));
-    const tb=mk("div","tb");
-    const mv=(j)=>{const a=[...ps];[a[i],a[j]]=[a[j],a[i]];saveList("pages",a)};
-    const l=mk("button",null,"‹"); l.onclick=()=>{if(i>0)mv(i-1)};
-    const x=mk("button",null,"×"); x.onclick=()=>confirmClick(x,()=>saveList("pages",ps.filter((_,j)=>j!==i)));
-    const r=mk("button",null,"›"); r.onclick=()=>{if(i<ps.length-1)mv(i+1)};
-    tb.append(l,x,r); d.append(tb); t.append(d);
+
+/* page manager */
+let addTarget=null;
+function renderPM(){
+  const list=$("#pmList"); if(!list) return; list.replaceChildren();
+  const pages=S.pages||[];
+  pages.forEach((pg,pi)=>{
+    const box=mk("div","pm-page");
+    const head=mk("div","pm-head"); head.append(mk("b",null,`${ui("page")} ${pi+1}`));
+    const ctr=mk("div","ctr");
+    const chk=mk("label","chk"); const cb=mk("input"); cb.type="checkbox"; cb.checked=!!pg.full; cb.onchange=()=>updPage(pi,{full:cb.checked}); chk.append(cb,mk("span",null,ui("fullPage")));
+    const up=mk("button","btn sm","↑"); up.onclick=()=>{ if(pi>0){const a=[...pages];[a[pi-1],a[pi]]=[a[pi],a[pi-1]];saveList("pages",a);} };
+    const dn=mk("button","btn sm","↓"); dn.onclick=()=>{ if(pi<pages.length-1){const a=[...pages];[a[pi+1],a[pi]]=[a[pi],a[pi+1]];saveList("pages",a);} };
+    const del=mk("button","btn sm",ui("del")); del.onclick=()=>confirmClick(del,()=>saveList("pages",pages.filter((_,j)=>j!==pi)));
+    ctr.append(chk,up,dn,del); head.append(ctr); box.append(head);
+    const grid=mk("div","pm-items");
+    pg.items.forEach((it,ii)=>{
+      const c=mk("div","pm-item"); const ph=mk("div","ph"); const im=mk("img"); im.src=assetURL(it.img)||""; ph.append(im);
+      const ix=mk("div","ix");
+      const l=mk("button",null,"‹"); l.title="move"; l.onclick=()=>{ if(ii>0){const a=[...pg.items];[a[ii-1],a[ii]]=[a[ii],a[ii-1]];updPage(pi,{items:a});} };
+      const r=mk("button",null,"›"); r.onclick=()=>{ if(ii<pg.items.length-1){const a=[...pg.items];[a[ii+1],a[ii]]=[a[ii],a[ii+1]];updPage(pi,{items:a});} };
+      const x=mk("button",null,"×"); x.onclick=()=>confirmClick(x,()=>updPage(pi,{items:pg.items.filter((_,j)=>j!==ii)}));
+      ix.append(l,r,x); ph.append(ix); c.append(ph);
+      [["en","ltr","capEn"],["ar","rtl","capAr"]].forEach(([k,dir,ph2])=>{
+        const ta=mk("textarea"); ta.dir=dir; ta.placeholder=ui(ph2); ta.value=(it.cap&&it.cap[k])||"";
+        ta.onchange=()=>{ const cp=(S.pages||[])[pi]; if(!cp) return; const items=cp.items.map((x,j)=>j===ii?{...x,cap:{...(x.cap||{}),[k]:ta.value.trim()}}:x); updPage(pi,{items},true); };
+        c.append(ta);
+      });
+      grid.append(c);
+    });
+    const add=mk("div","pm-add",ui("addImg")); add.onclick=()=>{addTarget=pg.id;$("#addToPageInput").click()}; grid.append(add);
+    box.append(grid); list.append(box);
   });
 }
+function updPage(pi,patch,quiet){
+  const pages=(S.pages||[]).map((p,j)=>j===pi?{...p,...patch}:p);
+  if(quiet){ S.pages=pages; buildBookKeep(true); queueSave(); } else saveList("pages",pages);
+}
+function buildBookKeep(skipPM){ const c=cur; buildBook(skipPM); goTo(c); }
 
 /* =====================================================================
    9) GITHUB STORAGE — content.json + uploads/ in the site's repository
@@ -794,16 +958,14 @@ async function gh(path,opts={}){
 }
 const b64=str=>{const by=new TextEncoder().encode(str);let s="";for(let i=0;i<by.length;i+=0x8000)s+=String.fromCharCode(...by.subarray(i,i+0x8000));return btoa(s)};
 const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
-async function ghLoad(){
-  const f=await gh("/contents/content.json?ref="+encodeURIComponent(GH.branch)); GH.sha=f.sha; return JSON.parse(unb64(f.content));
-}
+async function ghLoad(){ const f=await gh("/contents/content.json?ref="+encodeURIComponent(GH.branch)); GH.sha=f.sha; return JSON.parse(unb64(f.content)); }
 let saving=Promise.resolve(), dirty=false, timer=null;
 function setStatus(k){$("#ebStatus").textContent=k?ui(k):""}
-function queueSave(){ dirty=true; setStatus("saving"); clearTimeout(timer); timer=setTimeout(flush,900); }
+function queueSave(){ if(!ghOn()) return; dirty=true; setStatus("saving"); clearTimeout(timer); timer=setTimeout(flush,900); }
 function flush(){
   saving=saving.then(async()=>{
     if(!dirty) return; dirty=false;
-    const body=JSON.stringify({version:1,text:S.text,projects:S.projects,shots:S.shots,pages:S.pages},null,1);
+    const body=JSON.stringify({version:2,text:S.text,style:S.style,projects:S.projects,shots:S.shots,pages:S.pages},null,1);
     const put=()=>gh("/contents/content.json",{method:"PUT",body:JSON.stringify({message:"Update site content",content:b64(body),sha:GH.sha||undefined,branch:GH.branch})});
     try{ const r=await put(); GH.sha=r.content.sha; setStatus("saved"); }
     catch(e){
@@ -813,46 +975,52 @@ function flush(){
   });
   return saving;
 }
-function saveList(kind,items){ S[kind]=items; if(kind==="projects")renderProjects(); else if(kind==="shots")renderShots(); else buildBook(); queueSave(); }
-function saveText(){ queueSave(); }
+function saveList(kind,items){ S[kind]=items; if(kind==="projects")renderProjects(); else if(kind==="shots")renderShots(); else buildBookKeep(); queueSave(); }
 
-/* images → compressed JPEG → uploads/ in the repo */
+/* images → compressed JPEG → uploads/ */
 const readFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
 function toJpeg(file,max){
-  return readFile(file).then(src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.84))};im.onerror=rej;im.src=src}));
+  return readFile(file).then(src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.85))};im.onerror=rej;im.src=src}));
 }
-async function uploadImage(file,max=1800){ return uploadDataURL(await toJpeg(file,max)); }
 async function uploadDataURL(dataURL){
   const path="uploads/"+Date.now().toString(36)+"-"+uid()+".jpg";
   await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Upload image",content:dataURL.split(",")[1],branch:GH.branch})});
   previews[path]=dataURL; return path;
 }
+async function uploadImage(file,max=2000){ return uploadDataURL(await toJpeg(file,max)); }
 async function uploadMany(files,max){const out=[];let i=0;for(const f of files){i++;toast(`${ui("uploading")} ${i}/${files.length}`);try{out.push(await uploadImage(f,max))}catch(e){toast(ui("uploadFail")+" — "+f.name)}}return out}
+const sortByName=fs=>[...fs].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+const isPdf=f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name);
+const newItem=p=>({img:p,cap:{en:"",ar:""}});
+
 $("#shotsInput").onchange=async e=>{const fs=[...e.target.files];e.target.value="";if(!fs.length)return;const ps=await uploadMany(fs,1800);if(ps.length){saveList("shots",[...ps.map(p=>({id:uid(),img:p,cap:{en:"",ar:""}})),...S.shots]);toast(ui("uploaded"))}};
+$("#newPageInput").onchange=async e=>{const fs=sortByName(e.target.files).filter(f=>!isPdf(f));e.target.value="";if(!fs.length)return;const ps=await uploadMany(fs,2000);if(ps.length){saveList("pages",[...(S.pages||[]),{id:uid(),full:false,items:ps.map(newItem)}]);toast(ui("uploaded"))}};
+$("#addToPageInput").onchange=async e=>{const fs=sortByName(e.target.files).filter(f=>!isPdf(f));e.target.value="";const id=addTarget;if(!fs.length||!id)return;const ps=await uploadMany(fs,2000);const pi=(S.pages||[]).findIndex(p=>p.id===id);if(pi<0||!ps.length)return;updPage(pi,{items:[...S.pages[pi].items,...ps.map(newItem)]});toast(ui("uploaded"))};
+
 /* PDF → page images (pdf.js loaded only when needed) */
 const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
 let pdfjsP=null;
 function loadPdfJs(){ if(!pdfjsP) pdfjsP=new Promise((res,rej)=>{const s=document.createElement("script");s.src=PDFJS+"pdf.min.js";s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";res(window.pdfjsLib)};s.onerror=()=>{pdfjsP=null;rej()};document.head.append(s)}); return pdfjsP; }
-async function pdfToImages(file,maxW=1600){
+async function pdfToImages(file,maxW=2000){
   const lib=await loadPdfJs(); const pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise; const out=[];
   for(let i=1;i<=pdf.numPages;i++){
     toast(`${ui("reading")} ${i}/${pdf.numPages}`);
-    const page=await pdf.getPage(i); const v0=page.getViewport({scale:1}); const sc=Math.min(2.5,maxW/v0.width); const v=page.getViewport({scale:sc});
+    const page=await pdf.getPage(i); const v0=page.getViewport({scale:1}); const sc=Math.min(3,maxW/Math.max(v0.width,v0.height)); const v=page.getViewport({scale:sc});
     const c=document.createElement("canvas"); c.width=Math.round(v.width); c.height=Math.round(v.height); const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height);
-    await page.render({canvasContext:x,viewport:v}).promise; out.push(c.toDataURL("image/jpeg",.84)); page.cleanup();
+    await page.render({canvasContext:x,viewport:v}).promise; out.push(c.toDataURL("image/jpeg",.85)); page.cleanup();
   }
   return out;
 }
-$("#pagesInput").onchange=async e=>{
-  const fs=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));e.target.value="";if(!fs.length)return;
-  const ps=[];
+$("#pdfInput").onchange=async e=>{
+  const fs=sortByName(e.target.files);e.target.value="";if(!fs.length)return;
+  const add=[];
   for(const f of fs){
-    if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){
+    if(isPdf(f)){
       let imgs=[]; try{ imgs=await pdfToImages(f); }catch(err){ toast(ui("pdfFail")); continue; }
-      for(let i=0;i<imgs.length;i++){ toast(`${ui("uploading")} ${i+1}/${imgs.length}`); try{ ps.push(await uploadDataURL(imgs[i])); }catch(err){ toast(ui("uploadFail")); } }
-    } else { ps.push(...await uploadMany([f],1600)); }
+      for(let i=0;i<imgs.length;i++){ toast(`${ui("uploading")} ${i+1}/${imgs.length}`); try{ add.push({id:uid(),full:true,items:[newItem(await uploadDataURL(imgs[i]))]}); }catch(err){ toast(ui("uploadFail")); } }
+    } else { const ps=await uploadMany([f],2000); ps.forEach(p=>add.push({id:uid(),full:false,items:[newItem(p)]})); }
   }
-  if(ps.length){saveList("pages",[...(S.pages||[]),...ps]);goTo(0);toast(ui("uploaded"))}
+  if(add.length){saveList("pages",[...(S.pages||[]),...add]);toast(ui("uploaded"))}
 };
 $("#clearPages").onclick=function(){confirmClick(this,()=>saveList("pages",[]))};
 function confirmClick(btn,fn){ if(btn.dataset.armed){fn();return} btn.dataset.armed="1";const o=btn.textContent;btn.textContent="✓ ?";toast(ui("confirm"));setTimeout(()=>{delete btn.dataset.armed;btn.textContent=o},3000) }
@@ -870,7 +1038,7 @@ function openProjectForm(p){
     const d=mk("div","drop"),inp=mk("input"),t=mk("span",null,p&&p.img?ui("fImgOk"):ui("fImg"));inp.type="file";inp.accept="image/*";inp.hidden=true;d.append(t,inp);
     if(p&&assetURL(p.img)){const im=mk("img");im.src=assetURL(p.img);d.append(im)}
     d.onclick=()=>inp.click();
-    inp.onchange=async()=>{const file=inp.files[0];if(!file)return;t.textContent=ui("uploading");try{img=await uploadImage(file);t.textContent=ui("fImgOk");d.querySelector("img")?.remove();const im=mk("img");im.src=assetURL(img);d.append(im)}catch(e){t.textContent=ui("uploadFail")}};
+    inp.onchange=async()=>{const file=inp.files[0];if(!file)return;t.textContent=ui("uploading");try{img=await uploadImage(file,1800);t.textContent=ui("fImgOk");d.querySelector("img")?.remove();const im=mk("img");im.src=assetURL(img);d.append(im)}catch(e){t.textContent=ui("uploadFail")}};
     f.append(d);
   },f=>{
     const v=n=>(f.elements[n].value||"").trim();
@@ -897,23 +1065,59 @@ function openLogin(){
 }
 
 /* =====================================================================
-   11) EDIT MODE
+   11) EDIT MODE + TEXT TOOLBAR (size · color · delete)
    ===================================================================== */
+const SWATCHES=["#F3F1EC","#D2CEC6","#A29E96","#CFAE68","#E2C78C","#0E0E0E"];
+let tKey=null, tEl=null;
+(function buildSwatches(){ const w=$("#ttbSw"); SWATCHES.forEach(c=>{const b=mk("button","sw");b.style.background=c;b.dataset.c=c;b.title=c;w.append(b)}); })();
+function setStyle(k,patch){ const st={...(S.style[k]||{}),...patch}; Object.keys(st).forEach(x=>{if(st[x]==null||st[x]===false||st[x]==="")delete st[x]}); const n={...S.style}; if(Object.keys(st).length)n[k]=st; else delete n[k]; S.style=n; applyStyles(); positionTtb(); syncTtb(); queueSave(); }
+function syncTtb(){
+  if(!tKey) return; const st=S.style[tKey]||{};
+  $("#ttbSize").textContent=Math.round((+st.size||1)*100)+"%";
+  $$("#ttbSw .sw").forEach(b=>b.classList.toggle("on",st.color===b.dataset.c));
+  $("#ttbColor").value=okColor(st.color)?st.color:"#f3f1ec";
+  $("#ttbHide").textContent=st.hidden?ui("showText"):"🗑 "+ui("hideText");
+}
+function positionTtb(){
+  const t=$("#ttb"); if(!tEl||!editing){t.classList.remove("show");return}
+  t.classList.add("show"); const r=tEl.getBoundingClientRect(), h=t.offsetHeight, w=t.offsetWidth;
+  let top=r.top-h-10; if(top<60) top=r.bottom+10;
+  let left=Math.min(Math.max(8,r.left),window.innerWidth-w-8);
+  t.style.top=top+"px"; t.style.left=left+"px";
+}
+function openTtb(el){ tEl=el; tKey=el.dataset.t; syncTtb(); positionTtb(); }
+function closeTtb(){ tEl=null; tKey=null; $("#ttb").classList.remove("show"); }
+$("#ttb").addEventListener("mousedown",e=>{ if(e.target.tagName!=="INPUT") e.preventDefault(); });
+$("#ttb").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b||!tKey) return;
+  const st=S.style[tKey]||{}, k=+st.size||1;
+  if(b.dataset.a==="plus") setStyle(tKey,{size:Math.min(3,+(k+.1).toFixed(2))});
+  else if(b.dataset.a==="minus") setStyle(tKey,{size:Math.max(.5,+(k-.1).toFixed(2))});
+  else if(b.dataset.a==="reset") setStyle(tKey,{size:null,color:null,hidden:null});
+  else if(b.dataset.a==="hide") setStyle(tKey,{hidden:!st.hidden});
+  else if(b.dataset.c) setStyle(tKey,{color:b.dataset.c});
+});
+$("#ttbColor").addEventListener("input",e=>{ if(tKey&&okColor(e.target.value)) setStyle(tKey,{color:e.target.value}); });
+document.addEventListener("focusin",e=>{ if(editing&&e.target.dataset&&e.target.dataset.t) openTtb(e.target); });
+document.addEventListener("mousedown",e=>{ if(!editing) return; if(e.target.closest("#ttb")||e.target.closest("[data-t]")) return; closeTtb(); });
+window.addEventListener("scroll",()=>{ if(tEl) positionTtb(); },{passive:true});
+
 function setEditing(on){
   editing=on; document.body.classList.toggle("editing",on);
   $$("[data-t]").forEach(el=>{ if(on){el.setAttribute("contenteditable","plaintext-only");if(el.contentEditable!=="plaintext-only")el.setAttribute("contenteditable","true");el.spellcheck=false}else el.removeAttribute("contenteditable") });
-  setStatus(""); applyText();
+  if(!on) closeTtb();
+  setStatus(""); applyText(); renderPM();
 }
 $("#fab").onclick=()=>setEditing(!editing);
 document.addEventListener("click",e=>{if(editing&&e.target.closest("[data-t]")&&e.target.closest("a"))e.preventDefault()},true);
 document.addEventListener("focusout",e=>{
   const el=e.target; if(!editing||!el.dataset||!el.dataset.t)return;
   const k=el.dataset.t, v=el.innerText.replace(/\s+/g," ").trim();
-  if(!v){el.textContent=textFor(k);return} if(v===textFor(k))return;
-  S.text={...S.text,[k]:{...(S.text[k]||{}),[lang]:v}}; saveText();
+  if(v===textFor(k)){ el.classList.toggle("t-empty",!v); return; }
+  S.text={...S.text,[k]:{...(S.text[k]||{}),[lang]:v}}; el.classList.toggle("t-empty",!v); queueSave();
 });
 document.addEventListener("keydown",e=>{if(editing&&e.key==="Enter"&&e.target.dataset&&e.target.dataset.t){e.preventDefault();e.target.blur()}});
-$("#ebRestore").onclick=function(){confirmClick(this,()=>{const n={};for(const[k,o]of Object.entries(S.text)){const c={...o};delete c[lang];if(Object.keys(c).length)n[k]=c}S.text=n;applyText();saveText()})};
+$("#ebRestore").onclick=function(){confirmClick(this,()=>{const n={};for(const[k,o]of Object.entries(S.text)){const c={...o};delete c[lang];if(Object.keys(c).length)n[k]=c}S.text=n;applyText();queueSave()})};
 $("#ebLogout").onclick=()=>{ls.set("gh-token",null);GH.token=null;setEditing(false);$("#fab").classList.remove("show")};
 async function startOwner(){ try{ applyContent(await ghLoad()); }catch(e){} $("#fab").classList.add("show"); }
 
@@ -926,12 +1130,12 @@ $$("#links a").forEach(a=>a.addEventListener("click",()=>$("#links").classList.r
 $$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o||e.target.hasAttribute("data-close"))o.classList.remove("show")}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 $$(".reveal").forEach(el=>io.observe(el));
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(applyStyles);
 
 (async function init(){
   const saved=ls.get("menna-lang");
   setLang(saved||((navigator.language||"").startsWith("ar")?"ar":"en"));
   if(!saved && location.hash!=="#admin") $("#splash").classList.add("show");
-  buildBook();
   if(ghOn()){ await startOwner(); }
   else{ try{ const r=await fetch("content.json?v="+Date.now(),{cache:"no-store"}); if(r.ok) applyContent(await r.json()); }catch(e){} }
   if(location.hash==="#admin" && !ghOn()) openLogin();
