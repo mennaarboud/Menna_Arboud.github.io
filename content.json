@@ -65,6 +65,9 @@
   },
   "s2.3l": {
    "size": 0.9
+  },
+  "b:c-dob": {
+   "hidden": true
   }
  },
  "projects": [
