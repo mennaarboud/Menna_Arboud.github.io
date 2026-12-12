@@ -68,6 +68,9 @@
   },
   "b:c-dob": {
    "hidden": true
+  },
+  "b:c-addr": {
+   "hidden": true
   }
  },
  "projects": [
