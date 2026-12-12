@@ -71,6 +71,9 @@
   },
   "b:c-addr": {
    "hidden": true
+  },
+  "ab2.p1": {
+   "size": 0.9
   }
  },
  "projects": [
