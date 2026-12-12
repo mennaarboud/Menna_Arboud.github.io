@@ -47,6 +47,9 @@
  "style": {
   "s2.3v": {
    "size": 0.7
+  },
+  "s2.2v": {
+   "size": 0.7
   }
  },
  "projects": [
