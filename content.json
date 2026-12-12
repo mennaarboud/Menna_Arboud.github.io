@@ -110,6 +110,9 @@
   },
   "e1.b2": {
    "hidden": true
+  },
+  "b:c-langs": {
+   "hidden": true
   }
  },
  "projects": [
