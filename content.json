@@ -138,27 +138,6 @@
    }
   },
   {
-   "id": "p2",
-   "ph": "facade",
-   "year": "2021",
-   "title": {
-    "en": "Affordable Housing Envelopes",
-    "ar": "أغلفة مباني الإسكان الميسّر"
-   },
-   "type": {
-    "en": "Research · RETBE'21",
-    "ar": "بحث · مؤتمر RETBE'21"
-   },
-   "loc": {
-    "en": "Alexandria University",
-    "ar": "جامعة الإسكندرية"
-   },
-   "desc": {
-    "en": "Analytical study of contemporary materials and strategies used for government affordable-housing envelopes in Egypt, with recommendations to improve building performance.",
-    "ar": "دراسة تحليلية للمواد والاستراتيجيات المعاصرة المستخدمة في أغلفة مباني الإسكان الحكومي في مصر، مع توصيات لتحسين أداء المبنى."
-   }
-  },
-  {
    "id": "p4",
    "ph": "grad",
    "year": "2017",
