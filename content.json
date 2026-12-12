@@ -113,6 +113,9 @@
   },
   "b:c-langs": {
    "hidden": true
+  },
+  "b:rf1": {
+   "hidden": true
   }
  },
  "projects": [
