@@ -159,27 +159,6 @@
    }
   },
   {
-   "id": "p3",
-   "ph": "thesis",
-   "year": "2018 – 2023",
-   "title": {
-    "en": "Façade Treatment Testing",
-    "ar": "اختبار معالجات الواجهات"
-   },
-   "type": {
-    "en": "M.Sc. Thesis",
-    "ar": "رسالة ماجستير"
-   },
-   "loc": {
-    "en": "Alexandria University",
-    "ar": "جامعة الإسكندرية"
-   },
-   "desc": {
-    "en": "Testing and evaluating current materials and treatment methods for residential façades in Egypt to achieve lower energy use.",
-    "ar": "اختبار وتقييم المواد وطرق المعالجة الحالية لواجهات المباني السكنية في مصر لتحقيق استهلاك أقل للطاقة."
-   }
-  },
-  {
    "id": "p4",
    "ph": "grad",
    "year": "2017",
