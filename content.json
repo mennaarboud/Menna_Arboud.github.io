@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "text": {
   "hero.cta1": {
    "en": "OPEN THE PORTFOLIO"
@@ -30,8 +30,12 @@
   },
   "about.p3": {
    "en": "***"
+  },
+  "s2.3l": {
+   "en": "VERY GOOD WITH HONORS"
   }
  },
+ "style": {},
  "projects": [
   {
    "id": "p1",
@@ -174,8 +178,44 @@
   }
  ],
  "pages": [
-  "uploads/mxjfibfc-w5nc52dr.jpg",
-  "uploads/mxjfj3pv-x2t7wmme.jpg",
-  "uploads/mxjfjd7x-w5b529iq.jpg"
+  {
+   "id": "8mopyq0s",
+   "full": true,
+   "items": [
+    {
+     "img": "uploads/mxjfibfc-w5nc52dr.jpg",
+     "cap": {
+      "en": "",
+      "ar": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "p0t5axc0",
+   "full": true,
+   "items": [
+    {
+     "img": "uploads/mxjfj3pv-x2t7wmme.jpg",
+     "cap": {
+      "en": "",
+      "ar": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "bx2ocvk4",
+   "full": true,
+   "items": [
+    {
+     "img": "uploads/mxjfjd7x-w5b529iq.jpg",
+     "cap": {
+      "en": "",
+      "ar": ""
+     }
+    }
+   ]
+  }
  ]
 }
