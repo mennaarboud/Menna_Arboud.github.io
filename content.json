@@ -157,27 +157,6 @@
     "en": "Housing-section graduation project, rated Excellent.",
     "ar": "مشروع تخرج بقسم الإسكان بتقدير امتياز."
    }
-  },
-  {
-   "id": "p5",
-   "ph": "school",
-   "year": "2014",
-   "title": {
-    "en": "Primary School Renovation",
-    "ar": "ترميم مدرسة ابتدائية"
-   },
-   "type": {
-    "en": "Site experience",
-    "ar": "خبرة موقع"
-   },
-   "loc": {
-    "en": "Al-Beheira",
-    "ar": "البحيرة"
-   },
-   "desc": {
-    "en": "Site training with the Housing Directorate of Al-Beheira on the renovation of a primary school.",
-    "ar": "تدريب ميداني مع مديرية الإسكان بالبحيرة على مشروع ترميم مدرسة ابتدائية."
-   }
   }
  ],
  "shots": [
