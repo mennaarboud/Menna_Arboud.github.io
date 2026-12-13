@@ -144,7 +144,7 @@ html[dir=rtl] .cols3 ul{font-size:16.5px}
 /* PROJECTS */
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 36px;margin-top:50px}
 .pcard{cursor:pointer;position:relative}
-.pcard .im{aspect-ratio:4/3;overflow:hidden;background:var(--bg2)}
+.pcard .im{aspect-ratio:4/3;overflow:hidden;background:var(--bg2);position:relative}
 .pcard .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .pcard:hover .im img{transform:scale(1.04)}
 .pcard .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
@@ -179,6 +179,45 @@ html[dir=rtl] .btn{font-size:15px;letter-spacing:0}
 .btn.sm{padding:7px 12px;font-size:11px}
 html[dir=rtl] .btn.sm{font-size:13px}
 
+/* VIDEOS (under Shots) */
+.subhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:80px}
+.subhead h3{font-size:clamp(28px,3.4vw,40px)}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:30px}
+.vcard{position:relative}
+.vframe{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vframe video,.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.vcard .vcap{margin-top:12px;font-weight:700;color:var(--ink2)}
+@media(max-width:760px){.vgrid{grid-template-columns:1fr}}
+.empty-note{color:var(--mute);font-size:16px;margin-top:24px;display:none}
+body.editing .empty-note{display:block}
+body:not(.editing) section.auto-empty{display:none}
+body:not(.editing) .b-hidden-auto{display:none}
+/* 360° */
+.pgrid360{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:44px}
+.pcard360{position:relative;cursor:pointer}
+.pcard360 .im{aspect-ratio:2/1;overflow:hidden;background:var(--bg2);position:relative}
+.pcard360 .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.pcard360:hover .im img{transform:scale(1.06)}
+.b360{position:absolute;top:12px;inset-inline-start:12px;background:rgba(14,14,14,.85);color:var(--gold);border:1px solid var(--gold);font-family:'Cinzel',serif;font-weight:700;font-size:13px;padding:4px 10px;letter-spacing:.08em;pointer-events:none}
+.pcard360 .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.pcard360 .play span{background:rgba(14,14,14,.75);border:1.5px solid var(--gold);color:var(--ink);font-weight:700;padding:10px 18px;font-size:15px}
+.pcard360 .pc{margin-top:12px;font-weight:700;color:var(--ink2)}
+@media(max-width:760px){.pgrid360{grid-template-columns:1fr}}
+#panoOv,#lightbox{z-index:260}
+.pgal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+.pgal figure{margin:0}
+.pgal .gbox{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden}
+.pgal .gbox>img,.pgal .gbox>video,.pgal .gbox>iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0}
+.pgal .gbox.zoom{cursor:zoom-in}
+.pgal figcaption{margin-top:8px;font-weight:700;color:var(--ink2);font-size:16px}
+.pgal .one{grid-column:1/-1}
+@media(max-width:600px){.pgal{grid-template-columns:1fr}}
+.pcard .mcount{position:absolute;top:12px;inset-inline-start:12px;background:rgba(14,14,14,.85);color:var(--gold);border:1px solid var(--gold);font-weight:700;font-size:13px;padding:3px 10px;pointer-events:none}
+.form .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.form .mlabel{font-size:14px;font-weight:700;color:var(--mute);margin-top:6px}
+#panoOv .pbox{width:min(96vw,1400px);height:min(78vh,820px);background:#000}
+#panoOv .c{bottom:14px}
+
 /* ============ LANDSCAPE FLIPBOOK ============ */
 .book-zone{direction:ltr}
 .book-stage{margin-top:56px;perspective:3000px;display:flex;justify-content:center;padding:10px 0 30px}
@@ -198,7 +237,13 @@ html[dir=rtl] .btn.sm{font-size:13px}
 .pg{position:absolute;inset:0;padding:calc(var(--pw) * .04);display:grid;gap:calc(var(--pw) * .025);background:#f6f4ef}
 .pg.full{padding:0;gap:0}
 .pg figure{display:flex;flex-direction:column;min-width:0;min-height:0;gap:calc(var(--pw) * .008)}
-.pg figure img{flex:1;min-height:0;width:100%;height:100%;object-fit:contain}
+.pg figure img,.pg figure video{flex:1;min-height:0;width:100%;height:100%;object-fit:contain}
+.pg figure video{background:#000}
+.pg .mbox{flex:1;min-height:0;position:relative}
+.pg .mbox>img,.pg .mbox>video,.pg .mbox>iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0}
+.pg .mbox>iframe,.pg .mbox>video{background:#000}
+.pg .mbox .b360{top:6px;inset-inline-start:6px;font-size:max(8px,calc(var(--pw) * .016));padding:2px 7px}
+.pg .mbox.pano{cursor:zoom-in}
 .pg figcaption{flex:none;font-family:var(--body);font-weight:700;color:#222;text-align:center;line-height:1.3;font-size:max(9px,calc(var(--pw) * .021))}
 .pg.n1{grid-template:1fr/1fr}
 .pg.n2{grid-template:1fr/1fr 1fr}
@@ -235,6 +280,10 @@ body.editing .page-mgr{display:block}
 .pm-item textarea{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-size:14px;padding:6px 8px;min-height:44px;resize:vertical;width:100%;font-weight:600}
 .pm-item textarea[dir=rtl]{font-family:'Noto Naskh Arabic',serif}
 .pm-item textarea[dir=ltr]{font-family:'Cormorant Garamond',serif;font-size:16px}
+.pm-adds{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.pm-adds .pm-add{min-height:56px;font-size:14px}
+.pm-item .ph video,.pm-item .ph iframe{width:100%;height:100%;object-fit:contain;background:#000;border:0}
+.pm-item .ph .kind{position:absolute;bottom:6px;left:6px;background:var(--bg);color:var(--gold);font-size:11px;font-weight:700;padding:2px 7px;border:1px solid var(--gold)}
 .pm-add{border:1.5px dashed var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;min-height:120px;cursor:pointer;font-weight:700;text-align:center;padding:10px}
 
 /* CONTACT / FOOTER */
@@ -259,6 +308,11 @@ body.editing .edit-bar{display:flex}
 body.editing nav{position:relative}
 .edit-bar button{background:var(--bg);color:var(--gold);border:0;padding:5px 12px;font-weight:700;font-size:13px}
 .edit-bar .st{background:rgba(0,0,0,.15);padding:3px 10px}
+.space{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.15);padding:3px 10px;cursor:help}
+.space .bar{width:90px;height:7px;background:rgba(0,0,0,.25);overflow:hidden}
+.space .bar i{display:block;height:100%;background:var(--bg);width:0;transition:width .6s}
+.space.warn .bar i{background:#8b1d1d}
+.space.warn{color:#5a0d0d}
 body.editing [data-t]{outline:1.5px dashed rgba(207,174,104,.6);outline-offset:4px;cursor:text}
 body.editing [data-t]:hover{background:rgba(207,174,104,.08)}
 body.editing [data-t]:focus{outline:2px solid var(--gold);background:var(--bg3)}
@@ -325,7 +379,7 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
   <div class="opts"><button class="en" data-pick="en">English</button><button class="ar" data-pick="ar">العربية</button></div>
 </div>
 
-<div class="edit-bar" id="editBar"><span id="ebMsg"></span><span class="st" id="ebStatus"></span><button id="ebRestore"></button><button id="ebLogout"></button></div>
+<div class="edit-bar" id="editBar"><span id="ebMsg"></span><span class="st" id="ebStatus"></span><span class="space" id="ebSpace" style="display:none"><span id="ebSpaceTxt"></span><span class="bar"><i id="ebSpaceBar"></i></span></span><button id="ebRestore"></button><button id="ebLogout"></button></div>
 
 <nav>
   <div class="wrap">
@@ -337,6 +391,7 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
         <a href="#education" data-t="nav.edu"></a>
         <a href="#projects" data-t="nav.projects"></a>
         <a href="#shots" data-t="nav.shots"></a>
+        <a href="#views360" data-t="nav.pano"></a>
         <a href="#portfolio" data-t="nav.portfolio"></a>
         <a href="#contact" data-t="nav.contact"></a>
       </div>
@@ -466,13 +521,35 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
       <label class="btn edit-only"><span class="ui" data-ui="addPhotos"></span><input type="file" accept="image/*" multiple hidden id="shotsInput"></label>
     </div>
     <div class="shots" id="shots-grid"></div>
+
+    <div class="subhead"><div><h3 data-t="vd.title"></h3><p class="lead" data-t="vd.lead"></p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <label class="btn edit-only"><span class="ui" data-ui="upVideo"></span><input type="file" accept="video/mp4,video/webm,video/quicktime,video/*" hidden id="videoInput"></label>
+        <button class="btn edit-only ui" data-ui="addLink" id="videoLinkBtn"></button>
+      </div>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+    <p class="empty-note ui" data-ui="noVideos" id="noVideos"></p>
   </div>
 </section>
 
-<!-- VIII · PORTFOLIO -->
+<!-- VIII · 360° VIEWS -->
+<section id="views360">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <div class="sh"><span class="num">VIII</span><span class="cap" data-t="pn.eyebrow"></span></div>
+      <h2 data-t="pn.title"></h2><p class="lead" data-t="pn.lead"></p></div>
+      <label class="btn edit-only"><span class="ui" data-ui="addPano"></span><input type="file" accept="image/*" multiple hidden id="panoInput"></label>
+    </div>
+    <div class="pgrid360" id="pgrid360"></div>
+    <p class="empty-note ui" data-ui="noPanos" id="noPanos"></p>
+  </div>
+</section>
+
+<!-- IX · PORTFOLIO -->
 <section id="portfolio">
   <div class="wrap">
-    <div class="sh"><span class="num">VIII</span><span class="cap" data-t="bk.eyebrow"></span></div>
+    <div class="sh"><span class="num">IX</span><span class="cap" data-t="bk.eyebrow"></span></div>
     <h2 data-t="bk.title"></h2>
     <p class="lead" data-t="bk.lead"></p>
   </div>
@@ -491,15 +568,17 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
       <p class="hint ui" data-ui="pagesHint"></p>
       <div class="pm-list" id="pmList"></div>
       <input type="file" accept="image/*" multiple hidden id="addToPageInput">
+      <input type="file" accept="video/mp4,video/webm,video/quicktime,video/*" hidden id="addVidToPageInput">
+      <input type="file" accept="image/*" hidden id="addPanoToPageInput">
     </div>
   </div>
 </section>
 
-<!-- IX · CONTACT -->
+<!-- X · CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap split">
     <div class="reveal">
-      <div class="sh"><span class="num">IX</span><span class="cap" data-t="ct.eyebrow"></span></div>
+      <div class="sh"><span class="num">X</span><span class="cap" data-t="ct.eyebrow"></span></div>
       <h2 data-t="sec.contact"></h2>
       <p class="lead" data-t="ct.lead"></p>
     </div>
@@ -533,6 +612,7 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
   <button data-a="hide" class="del" id="ttbHide"></button>
 </div>
 
+<div class="overlay" id="panoOv"><button class="x" data-close>×</button><div class="pbox" id="panoBox"></div><div class="c" id="panoCap"></div></div>
 <div class="overlay lb" id="lightbox"><button class="x" data-close>×</button><img id="lbImg" alt=""><div class="c" id="lbCap"></div></div>
 <div class="overlay" id="projModal"><div class="modal"><button class="x" data-close>×</button><div id="pmBody"></div></div></div>
 <div class="overlay" id="editModal"><div class="modal"><button class="x" data-close>×</button><h3 id="emTitle"></h3><form class="form" id="editForm"></form></div></div>
@@ -545,7 +625,9 @@ html[dir=rtl] .modal .m{font-size:14px;letter-spacing:0}
    ===================================================================== */
 const T={
  "nav.about":["About","عنّي"],"nav.exp":["Experience","الخبرات"],"nav.edu":["Education","التعليم"],"nav.projects":["Projects","المشاريع"],
- "nav.shots":["Shots","لقطات"],"nav.portfolio":["Portfolio","البورتفوليو"],"nav.contact":["Contact","تواصل"],
+ "nav.shots":["Shots","لقطات"],"nav.pano":["360°","360°"],
+ "vd.title":["Videos","فيديوهات"],"vd.lead":["Walkthroughs, animations and project films.","جولات داخل المشاريع، أنيميشن، وأفلام المشاريع."],
+ "pn.eyebrow":["Immersive","تجربة تفاعلية"],"pn.title":["360° Views","صور 360°"],"pn.lead":["Click a view, then drag to look around.","اضغط على أي صورة، واسحب لتشوف المكان من كل الاتجاهات."],"nav.portfolio":["Portfolio","البورتفوليو"],"nav.contact":["Contact","تواصل"],
 
  "h2.eyebrow":["Architect · Teaching Assistant","مهندسة معمارية · مدرس مساعد"],
  "hero.first":["Mennat Allah","منة الله"],"hero.last":["Arboud","عربود"],
@@ -651,6 +733,22 @@ const UI={
   saving:["Saving…","جارٍ الحفظ…"], saved:["Saved ✓ live in ~1 min","تم الحفظ ✓ يظهر للزوار خلال دقيقة"], failed:["Not saved — check connection","لم يُحفظ — تأكدي من الاتصال"],
   addProject:["Add project","إضافة مشروع"], editBtn:["Edit","تعديل"], del:["Delete","حذف"],
   addPhotos:["+ Add photos","+ إضافة صور"],
+  upVideo:["+ Upload video","+ رفع فيديو"], addLink:["+ YouTube / Vimeo link","+ رابط يوتيوب / فيميو"], addPano:["+ Add 360° photo","+ إضافة صورة 360°"],
+  noVideos:["No videos yet — upload one or add a YouTube/Vimeo link.","مفيش فيديوهات لسه — ارفعي فيديو أو ضيفي رابط يوتيوب/فيميو."],
+  noPanos:["No 360° photos yet — add an equirectangular (2:1) panorama.","مفيش صور 360° لسه — ضيفي صورة بانوراما 360° (نسبتها 2:1)."],
+  linkT:["Add a video link","إضافة رابط فيديو"], linkF:["YouTube or Vimeo link","رابط يوتيوب أو فيميو"],
+  linkHelp:["Paste the link of the video page, e.g. https://youtu.be/… or https://vimeo.com/…","الصقي رابط صفحة الفيديو، مثلًا https://youtu.be/… أو https://vimeo.com/…"],
+  linkBad:["This isn't a YouTube or Vimeo link","الرابط ده مش يوتيوب أو فيميو"],
+  vidBig:["Video is over 75 MB — upload it to YouTube and add the link instead.","الفيديو أكبر من 75 ميجا — ارفعيه على يوتيوب وضيفي الرابط بدل كده."],
+  vidUp:["Uploading video… this can take a minute","جارٍ رفع الفيديو… ممكن ياخد دقيقة"],
+  view360:["Open 360° view","افتح العرض 360°"], kImg:["Image","صورة"], kVid:["Video","فيديو"], kPano:["360°","360°"],
+  notLoaded:["Couldn't load your saved content from GitHub — nothing will be saved. Reload the page and try again.","تعذّر تحميل المحتوى المحفوظ من GitHub — مش هيتحفظ أي تعديل علشان ما يمسحش شغلك. اعملي Reload للصفحة وجربي تاني."],
+  space:["Storage used","المساحة المستخدمة"], of1GB:["of 1 GB","من 1 جيجا"],
+  spaceTip:["GitHub recommends keeping the site under 1 GB. Deleted files still count, because GitHub keeps their history.","GitHub بينصح إن الموقع يفضل أقل من 1 جيجا. الملفات اللي بتتحذف بتفضل محسوبة لأن GitHub بيحتفظ بسجلها."],
+  spaceFull:["Storage is almost full (over 90%) — prefer YouTube links for videos.","المساحة قربت تخلص (أكتر من 90%) — استخدمي روابط يوتيوب للفيديوهات."],
+  pMedia:["Project gallery — images, videos, links and 360° (shown inside the project)","معرض المشروع — صور وفيديوهات وروابط و360° (بيظهر جوه صفحة المشروع)"],
+  mItems:["items","عنصر"],
+  addImgS:["+ Image","+ صورة"], addVidS:["+ Video","+ فيديو"], addLinkS:["+ Link","+ رابط"], addPanoS:["+ 360°","+ 360°"],
   newPage:["+ New page with images","+ صفحة جديدة بصور"], addPdf:["+ Pages from PDF (or one image per page)","+ صفحات من PDF (أو صفحة لكل صورة)"],
   clearPages:["Remove all pages","حذف كل الصفحات"],
   pagesHint:["“New page” puts all the images you pick on one page. Every image is fitted inside the page automatically; add an optional caption under each one.","«صفحة جديدة» بتحط كل الصور اللي تختاريها في صفحة واحدة. كل صورة بتتظبط جوه الصفحة تلقائيًا، وتقدري تكتبي تعليق اختياري تحت كل صورة."],
@@ -749,7 +847,24 @@ const SAMPLE_PAGES=[
 /* =====================================================================
    4) STATE
    ===================================================================== */
-const S={text:{...BAKED.text},style:{},projects:BAKED.projects,shots:BAKED.shots,pages:null};
+const S={text:{...BAKED.text},style:{},projects:BAKED.projects,shots:BAKED.shots,pages:null,videos:[],panos:[]};
+/* media items: {img} | {video} | {pano} | {yt} | {vm}, each with an optional {cap:{en,ar}} */
+const okYt=v=>typeof v==="string"&&/^[A-Za-z0-9_-]{11}$/.test(v), okVm=v=>typeof v==="string"&&/^\d{5,12}$/.test(v);
+function cleanItem(it){
+  if(!it||typeof it!=="object") return null;
+  const cap={en:String(it.cap&&it.cap.en||""),ar:String(it.cap&&it.cap.ar||"")};
+  if(okPath(it.img)) return {img:it.img,cap}; if(okPath(it.video)) return {video:it.video,cap};
+  if(okPath(it.pano)) return {pano:it.pano,cap}; if(okYt(it.yt)) return {yt:it.yt,cap}; if(okVm(it.vm)) return {vm:it.vm,cap};
+  return null;
+}
+const projMedia=p=>Array.isArray(p&&p.media)?p.media.map(cleanItem).filter(Boolean):[];
+const kindOf=it=>it.video?"video":it.yt?"yt":it.vm?"vm":it.pano?"pano":"img";
+function parseEmbed(u){
+  u=String(u||"").trim(); let m;
+  if((m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/))) return {yt:m[1]};
+  if((m=u.match(/vimeo\.com\/(?:video\/)?(\d{5,12})/))) return {vm:m[1]};
+  return null;
+}
 let editing=false;
 
 function cleanPages(v){
@@ -757,16 +872,18 @@ function cleanPages(v){
   return v.map(pg=>{
     if(okPath(pg)) return {id:uid(),full:true,items:[{img:pg,cap:{en:"",ar:""}}]};   // old format: one image per page
     if(pg&&typeof pg==="object"&&Array.isArray(pg.items)) return {id:typeof pg.id==="string"?pg.id:uid(),full:!!pg.full,
-      items:pg.items.filter(it=>it&&okPath(it.img)).map(it=>({img:it.img,cap:{en:String(it.cap&&it.cap.en||""),ar:String(it.cap&&it.cap.ar||"")}}))};
+      items:pg.items.map(cleanItem).filter(Boolean)};
     return null;
   }).filter(Boolean);
 }
 function clean(c){
   const items=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):null;
   return { text:(c&&c.text&&typeof c.text==="object")?c.text:{}, style:(c&&c.style&&typeof c.style==="object")?c.style:{},
-           projects:items(c&&c.projects)||BAKED.projects, shots:items(c&&c.shots)||BAKED.shots, pages:cleanPages(c&&c.pages) };
+           projects:items(c&&c.projects)||BAKED.projects, shots:items(c&&c.shots)||BAKED.shots, pages:cleanPages(c&&c.pages),
+           videos:Array.isArray(c&&c.videos)?c.videos.map(v=>{const x=cleanItem(v);return x&&(x.video||x.yt||x.vm)?{id:typeof v.id==="string"?v.id:uid(),...x}:null}).filter(Boolean):[],
+           panos:Array.isArray(c&&c.panos)?c.panos.map(v=>{const x=cleanItem(v);return x&&x.pano?{id:typeof v.id==="string"?v.id:uid(),...x}:null}).filter(Boolean):[] };
 }
-function applyContent(c){ Object.assign(S,clean(c)); applyText(); renderProjects(); renderShots(); buildBook(); }
+function applyContent(c){ Object.assign(S,clean(c)); applyText(); renderProjects(); renderShots(); renderVideos(); renderPanos(); buildBook(); }
 
 /* =====================================================================
    5) TEXT, LANGUAGE & STYLES
@@ -776,7 +893,7 @@ function applyText(){
   $$("[data-t]").forEach(el=>{ if(document.activeElement!==el) el.textContent=textFor(el.dataset.t); el.classList.toggle("t-empty",!el.textContent.trim()); });
   $$(".ui[data-ui]").forEach(el=>el.textContent=ui(el.dataset.ui));
   $("#fabLabel").textContent=editing?ui("done"):"✎ "+ui("edit");
-  $("#ebMsg").textContent=ui("barMsg"); $("#ebRestore").textContent=ui("restore"); $("#ebLogout").textContent=ui("logout");
+  drawSpace(); if(lastStatus) $("#ebStatus").textContent=ui(lastStatus); $("#ebMsg").textContent=ui("barMsg"); $("#ebRestore").textContent=ui("restore"); $("#ebLogout").textContent=ui("logout");
   applyStyles();
 }
 function applyStyles(){
@@ -802,7 +919,7 @@ function setLang(l){
   document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   document.title=lang==="ar"?"منة الله عربود — مهندسة معمارية":"Mennat Allah Arboud — Architect";
   $$("#langSw button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
-  applyText(); renderProjects(); renderShots(); buildBook();
+  applyText(); renderProjects(); renderShots(); renderVideos(); renderPanos(); buildBook();
 }
 $$("#langSw button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 $$("[data-pick]").forEach(b=>b.onclick=()=>{setLang(b.dataset.pick);$("#splash").classList.remove("show")});
@@ -816,6 +933,7 @@ function renderProjects(){
   S.projects.forEach((p,i)=>{
     const c=mk("article","pcard reveal in");
     const im=mk("div","im"); const img=mk("img"); img.src=imgOf(p); img.alt=L(p.title); img.loading="lazy"; im.append(img);
+    const pm=projMedia(p); if(pm.length){ const ks=new Set(pm.map(kindOf)); im.append(mk("span","mcount",(ks.has("video")||ks.has("yt")||ks.has("vm")?"▶ ":"")+(ks.has("pano")?"360° ":"")+pm.length+" "+ui("mItems"))); }
     const meta=mk("div","meta"); meta.append(mk("span","rn",ROMAN[i]||String(i+1)), mk("h3",null,L(p.title)), mk("span","yr",p.year||""));
     const tools=mk("div","tools");
     const e=mk("button",null,ui("editBtn")); e.onclick=ev=>{ev.stopPropagation();openProjectForm(p)};
@@ -829,6 +947,18 @@ function openProject(p){
   const b=$("#pmBody"); b.replaceChildren();
   const pi=mk("div","pimg"); const im=mk("img"); im.src=imgOf(p,1000,625); pi.append(im);
   b.append(mk("div","m",[L(p.type),p.year,L(p.loc)].filter(Boolean).join(" · ")), mk("h3",null,L(p.title)), pi, mk("p",null,L(p.desc)));
+  const pm=projMedia(p);
+  if(pm.length){
+    const g=mk("div","pgal");
+    pm.forEach(it=>{
+      const k=kindOf(it); const f=mk("figure",(k!=="img"&&pm.length%2===1&&it===pm[pm.length-1])?"one":null);
+      const box=mk("div","gbox"); box.append(mediaNode(it));
+      if(k==="pano"){ box.classList.add("zoom"); box.append(mk("span","b360","360°")); box.onclick=()=>openPano(it.pano,L(it.cap)); }
+      if(k==="img"){ box.classList.add("zoom"); box.onclick=()=>{$("#lbImg").src=assetURL(it.img);$("#lbCap").textContent=L(it.cap);$("#lightbox").classList.add("show")}; }
+      f.append(box); if(L(it.cap)) f.append(mk("figcaption",null,L(it.cap))); g.append(f);
+    });
+    b.append(g);
+  }
   $("#projModal").classList.add("show");
 }
 
@@ -850,6 +980,57 @@ function renderShots(){
 }
 
 /* =====================================================================
+   7b) MEDIA — videos (uploaded / YouTube / Vimeo) and 360° panoramas
+   ===================================================================== */
+const ytURL=id=>"https://www.youtube-nocookie.com/embed/"+id+"?rel=0", vmURL=id=>"https://player.vimeo.com/video/"+id;
+function mediaNode(it){
+  const k=kindOf(it);
+  if(k==="video"){ const v=mk("video"); v.src=assetURL(it.video)||""; v.controls=true; v.playsInline=true; v.preload="metadata"; v.addEventListener("click",e=>e.stopPropagation()); return v; }
+  if(k==="yt"||k==="vm"){ const f=mk("iframe"); f.src=k==="yt"?ytURL(it.yt):vmURL(it.vm); f.loading="lazy"; f.allow="fullscreen; picture-in-picture; encrypted-media"; f.allowFullscreen=true; f.title="video"; return f; }
+  const im=mk("img"); im.src=assetURL(it.img||it.pano)||it.src||""; im.alt=""; im.loading="lazy"; im.draggable=false; return im;
+}
+function renderVideos(){
+  const g=$("#vgrid"); if(!g) return; g.replaceChildren();
+  S.videos.forEach(v=>{
+    const c=mk("div","vcard"); const fr=mk("div","vframe"); fr.append(mediaNode(v)); c.append(fr);
+    if(L(v.cap)) c.append(mk("div","vcap",L(v.cap)));
+    const tools=mk("div","tools");
+    const e=mk("button",null,ui("editBtn")); e.onclick=ev=>{ev.stopPropagation();openCapForm(v,"videos")};
+    const d=mk("button","danger","×"); d.onclick=ev=>{ev.stopPropagation();confirmClick(d,()=>saveList("videos",S.videos.filter(x=>x.id!==v.id)))};
+    tools.append(e,d); c.append(tools); g.append(c);
+  });
+  $("#noVideos").style.visibility=S.videos.length?"hidden":"visible";
+  $("#vgrid").closest(".wrap").querySelector(".subhead").classList.toggle("b-hidden-auto",!S.videos.length);
+}
+function renderPanos(){
+  const g=$("#pgrid360"); if(!g) return; g.replaceChildren();
+  S.panos.forEach(p=>{
+    const c=mk("div","pcard360"); const im=mk("div","im"); const img=mk("img"); img.src=assetURL(p.pano)||""; img.alt=L(p.cap); img.loading="lazy"; im.append(img,mk("span","b360","360°"));
+    const pl=mk("div","play"); pl.append(mk("span",null,"⟲ "+ui("view360"))); im.append(pl); c.append(im);
+    if(L(p.cap)) c.append(mk("div","pc",L(p.cap)));
+    const tools=mk("div","tools");
+    const e=mk("button",null,ui("editBtn")); e.onclick=ev=>{ev.stopPropagation();openCapForm(p,"panos")};
+    const d=mk("button","danger","×"); d.onclick=ev=>{ev.stopPropagation();confirmClick(d,()=>saveList("panos",S.panos.filter(x=>x.id!==p.id)))};
+    tools.append(e,d); c.append(tools);
+    c.onclick=()=>openPano(p.pano,L(p.cap)); g.append(c);
+  });
+  $("#noPanos").style.visibility=S.panos.length?"hidden":"visible";
+  // hide the whole 360° section for visitors while it's empty
+  $("#views360").classList.toggle("auto-empty",!S.panos.length);
+}
+/* 360° viewer (Pannellum, loaded only when needed) */
+const PANN="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/";
+let pannP=null, pannV=null;
+function loadPann(){ if(!pannP) pannP=new Promise((res,rej)=>{ const l=document.createElement("link"); l.rel="stylesheet"; l.href=PANN+"pannellum.css"; document.head.append(l);
+  const s=document.createElement("script"); s.src=PANN+"pannellum.js"; s.onload=()=>res(window.pannellum); s.onerror=()=>{pannP=null;rej()}; document.head.append(s); }); return pannP; }
+async function openPano(path,cap){
+  const url=assetURL(path); if(!url) return;
+  $("#panoCap").textContent=cap||""; $("#panoOv").classList.add("show");
+  try{ const p=await loadPann(); closePanoViewer(); pannV=p.viewer("panoBox",{type:"equirectangular",panorama:url,autoLoad:true,autoRotate:-2,showZoomCtrl:true,showFullscreenCtrl:true,compass:false,hfov:100}); }catch(e){ toast("360° viewer couldn't load"); }
+}
+function closePanoViewer(){ if(pannV){ try{pannV.destroy()}catch(e){} pannV=null; } $("#panoBox").replaceChildren(); }
+
+/* =====================================================================
    8) LANDSCAPE FLIPBOOK — spread on wide screens, single page on phones
    ===================================================================== */
 let cur=0, curMode=null;
@@ -859,7 +1040,9 @@ function renderPage(pg,num){
   const items=(pg&&pg.items)||[]; const n=items.length;
   const d=mk("div","pg "+(n>6?"nmany":"n"+Math.max(1,n))+(pg&&pg.full?" full":""));
   items.forEach(it=>{
-    const f=mk("figure"); const im=mk("img"); im.src=assetURL(it.img)||it.src||""; im.alt=""; im.loading="lazy"; im.draggable=false; f.append(im);
+    const f=mk("figure"); const k=kindOf(it); const box=mk("div","mbox"+(k==="pano"?" pano":"")); box.append(mediaNode(it));
+    if(k==="pano"){ box.append(mk("span","b360","360°")); box.addEventListener("click",e=>{e.stopPropagation();openPano(it.pano,Lx(it.cap))}); }
+    f.append(box);
     const cap=Lx(it.cap); if(cap) f.append(mk("figcaption",null,cap));
     d.append(f);
   });
@@ -885,6 +1068,7 @@ function buildBook(skipPM){
 }
 function maxPos(){ const t=$$(".sheet").length; return curMode==="single"?Math.max(0,t-1):t; }
 function goTo(n){
+  $$("#book video").forEach(v=>{try{v.pause()}catch(e){}});
   const sh=$$(".sheet"),t=sh.length; n=Math.max(0,Math.min(maxPos(),n)); cur=n;
   sh.forEach((s,i)=>{ s.classList.toggle("flipped",i<n); s.style.zIndex=i<n?i+1:t-i+1; });
   const b=$("#book");
@@ -901,7 +1085,7 @@ $("#prevBtn").onclick=()=>goTo(cur-1); $("#nextBtn").onclick=()=>goTo(cur+1);
 document.addEventListener("keydown",e=>{
   const a=document.activeElement; if(a&&(a.isContentEditable||/INPUT|TEXTAREA/.test(a.tagName)))return;
   if(e.key==="ArrowRight")goTo(cur+1); if(e.key==="ArrowLeft")goTo(cur-1);
-  if(e.key==="Escape")$$(".overlay").forEach(o=>o.classList.remove("show"));
+  if(e.key==="Escape"){$$(".overlay").forEach(o=>o.classList.remove("show"));closePanoViewer()}
 });
 let sx=null; const stage=$("#stage");
 stage.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
@@ -923,7 +1107,12 @@ function renderPM(){
     ctr.append(chk,up,dn,del); head.append(ctr); box.append(head);
     const grid=mk("div","pm-items");
     pg.items.forEach((it,ii)=>{
-      const c=mk("div","pm-item"); const ph=mk("div","ph"); const im=mk("img"); im.src=assetURL(it.img)||""; ph.append(im);
+      const c=mk("div","pm-item"); const ph=mk("div","ph"); const k=kindOf(it);
+      if(k==="yt"){ const im=mk("img"); im.src="https://i.ytimg.com/vi/"+it.yt+"/hqdefault.jpg"; ph.append(im); }
+      else if(k==="vm"){ ph.append(mk("div",null,"Vimeo")); ph.lastChild.style.cssText="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-weight:700"; }
+      else if(k==="video"){ const v=mk("video"); v.src=assetURL(it.video)||""; v.muted=true; v.preload="metadata"; ph.append(v); }
+      else { const im=mk("img"); im.src=assetURL(it.img||it.pano)||""; ph.append(im); }
+      ph.append(mk("span","kind",k==="img"?ui("kImg"):k==="pano"?ui("kPano"):k==="yt"?"YouTube":k==="vm"?"Vimeo":ui("kVid")));
       const ix=mk("div","ix");
       const l=mk("button",null,"‹"); l.title="move"; l.onclick=()=>{ if(ii>0){const a=[...pg.items];[a[ii-1],a[ii]]=[a[ii],a[ii-1]];updPage(pi,{items:a});} };
       const r=mk("button",null,"›"); r.onclick=()=>{ if(ii<pg.items.length-1){const a=[...pg.items];[a[ii+1],a[ii]]=[a[ii],a[ii+1]];updPage(pi,{items:a});} };
@@ -936,7 +1125,11 @@ function renderPM(){
       });
       grid.append(c);
     });
-    const add=mk("div","pm-add",ui("addImg")); add.onclick=()=>{addTarget=pg.id;$("#addToPageInput").click()}; grid.append(add);
+    const adds=mk("div","pm-adds");
+    const ab=(lbl,fn)=>{const b=mk("div","pm-add",ui(lbl));b.onclick=()=>{addTarget=pg.id;fn()};adds.append(b)};
+    ab("addImgS",()=>$("#addToPageInput").click()); ab("addVidS",()=>$("#addVidToPageInput").click());
+    ab("addLinkS",()=>askLink(e=>addItemsToPage(pg.id,[{...e,cap:{en:"",ar:""}}]))); ab("addPanoS",()=>$("#addPanoToPageInput").click());
+    grid.append(adds);
     box.append(grid); list.append(box);
   });
 }
@@ -960,12 +1153,14 @@ const b64=str=>{const by=new TextEncoder().encode(str);let s="";for(let i=0;i<by
 const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
 async function ghLoad(){ const f=await gh("/contents/content.json?ref="+encodeURIComponent(GH.branch)); GH.sha=f.sha; return JSON.parse(unb64(f.content)); }
 let saving=Promise.resolve(), dirty=false, timer=null;
-function setStatus(k){$("#ebStatus").textContent=k?ui(k):""}
-function queueSave(){ if(!ghOn()) return; dirty=true; setStatus("saving"); clearTimeout(timer); timer=setTimeout(flush,900); }
+let lastStatus="";
+function setStatus(k){lastStatus=k||"";$("#ebStatus").textContent=k?ui(k):""}
+let ghLoaded=false;
+function queueSave(){ if(!ghOn()) return; if(!ghLoaded){ setStatus("failed"); toast(ui("notLoaded")); return; } dirty=true; setStatus("saving"); clearTimeout(timer); timer=setTimeout(flush,900); }
 function flush(){
   saving=saving.then(async()=>{
     if(!dirty) return; dirty=false;
-    const body=JSON.stringify({version:2,text:S.text,style:S.style,projects:S.projects,shots:S.shots,pages:S.pages},null,1);
+    const body=JSON.stringify({version:3,text:S.text,style:S.style,projects:S.projects,shots:S.shots,pages:S.pages,videos:S.videos,panos:S.panos},null,1);
     const put=()=>gh("/contents/content.json",{method:"PUT",body:JSON.stringify({message:"Update site content",content:b64(body),sha:GH.sha||undefined,branch:GH.branch})});
     try{ const r=await put(); GH.sha=r.content.sha; setStatus("saved"); }
     catch(e){
@@ -975,7 +1170,7 @@ function flush(){
   });
   return saving;
 }
-function saveList(kind,items){ S[kind]=items; if(kind==="projects")renderProjects(); else if(kind==="shots")renderShots(); else buildBookKeep(); queueSave(); }
+function saveList(kind,items){ S[kind]=items; if(kind==="projects")renderProjects(); else if(kind==="shots")renderShots(); else if(kind==="videos")renderVideos(); else if(kind==="panos")renderPanos(); else buildBookKeep(); queueSave(); }
 
 /* images → compressed JPEG → uploads/ */
 const readFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
@@ -984,11 +1179,35 @@ function toJpeg(file,max){
 }
 async function uploadDataURL(dataURL){
   const path="uploads/"+Date.now().toString(36)+"-"+uid()+".jpg";
-  await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Upload image",content:dataURL.split(",")[1],branch:GH.branch})});
-  previews[path]=dataURL; return path;
+  const b64s=dataURL.split(",")[1];
+  await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Upload image",content:b64s,branch:GH.branch})});
+  previews[path]=dataURL; bumpSpace(b64s.length*.75); return path;
 }
 async function uploadImage(file,max=2000){ return uploadDataURL(await toJpeg(file,max)); }
 async function uploadMany(files,max){const out=[];let i=0;for(const f of files){i++;toast(`${ui("uploading")} ${i}/${files.length}`);try{out.push(await uploadImage(f,max))}catch(e){toast(ui("uploadFail")+" — "+f.name)}}return out}
+async function uploadVideo(file){
+  if(file.size>75*1024*1024){ toast(ui("vidBig")); throw new Error("big"); }
+  const ext=((file.name.match(/\.(mp4|webm|mov|m4v)$/i)||[0,"mp4"])[1]).toLowerCase();
+  if(spaceMB/1024>.9) toast(ui("spaceFull"));
+  toast(ui("vidUp")); const data=await readFile(file);
+  const path="uploads/"+Date.now().toString(36)+"-"+uid()+"."+ext;
+  await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Upload video",content:data.split(",")[1],branch:GH.branch})});
+  previews[path]=URL.createObjectURL(file); bumpSpace(file.size); return path;
+}
+async function uploadPano(file){ return uploadDataURL(await toJpeg(file,4096)); }
+function addItemsToPage(id,items){ const pi=(S.pages||[]).findIndex(p=>p.id===id); if(pi<0||!items.length) return; updPage(pi,{items:[...S.pages[pi].items,...items]}); }
+function askLink(cb){
+  openModal(ui("linkT"),f=>{ f.append(field(ui("linkF"),"url","","ltr"),mk("small",null,ui("linkHelp"))); },
+    f=>{ const e=parseEmbed(f.elements.url.value); if(!e){toast(ui("linkBad"));return} $("#editModal").classList.remove("show"); cb(e); });
+}
+function openCapForm(item,kind){
+  openModal(ui("editShot"),f=>f.append(pair(ui("fCap"),"cap",item.cap)),f=>{const v=n=>(f.elements[n].value||"").trim();saveList(kind,S[kind].map(x=>x.id===item.id?{...x,cap:{en:v("cap_en"),ar:v("cap_ar")}}:x));$("#editModal").classList.remove("show")});
+}
+$("#videoInput").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const p=await uploadVideo(f);saveList("videos",[{id:uid(),video:p,cap:{en:"",ar:""}},...S.videos]);toast(ui("uploaded"))}catch(err){if(err.message!=="big")toast(ui("uploadFail"))}};
+$("#videoLinkBtn").onclick=()=>askLink(x=>saveList("videos",[{id:uid(),...x,cap:{en:"",ar:""}},...S.videos]));
+$("#panoInput").onchange=async e=>{const fs=[...e.target.files];e.target.value="";if(!fs.length)return;const out=[];let i=0;for(const f of fs){i++;toast(`${ui("uploading")} ${i}/${fs.length}`);try{out.push({id:uid(),pano:await uploadPano(f),cap:{en:"",ar:""}})}catch(err){toast(ui("uploadFail"))}}if(out.length){saveList("panos",[...S.panos,...out]);toast(ui("uploaded"))}};
+$("#addVidToPageInput").onchange=async e=>{const f=e.target.files[0];e.target.value="";const id=addTarget;if(!f||!id)return;try{const p=await uploadVideo(f);addItemsToPage(id,[{video:p,cap:{en:"",ar:""}}]);toast(ui("uploaded"))}catch(err){if(err.message!=="big")toast(ui("uploadFail"))}};
+$("#addPanoToPageInput").onchange=async e=>{const f=e.target.files[0];e.target.value="";const id=addTarget;if(!f||!id)return;try{const p=await uploadPano(f);addItemsToPage(id,[{pano:p,cap:{en:"",ar:""}}]);toast(ui("uploaded"))}catch(err){toast(ui("uploadFail"))}};
 const sortByName=fs=>[...fs].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
 const isPdf=f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name);
 const newItem=p=>({img:p,cap:{en:"",ar:""}});
@@ -998,7 +1217,7 @@ $("#newPageInput").onchange=async e=>{const fs=sortByName(e.target.files).filter
 $("#addToPageInput").onchange=async e=>{const fs=sortByName(e.target.files).filter(f=>!isPdf(f));e.target.value="";const id=addTarget;if(!fs.length||!id)return;const ps=await uploadMany(fs,2000);const pi=(S.pages||[]).findIndex(p=>p.id===id);if(pi<0||!ps.length)return;updPage(pi,{items:[...S.pages[pi].items,...ps.map(newItem)]});toast(ui("uploaded"))};
 
 /* PDF → page images (pdf.js loaded only when needed) */
-const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+const PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/";
 let pdfjsP=null;
 function loadPdfJs(){ if(!pdfjsP) pdfjsP=new Promise((res,rej)=>{const s=document.createElement("script");s.src=PDFJS+"pdf.min.js";s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";res(window.pdfjsLib)};s.onerror=()=>{pdfjsP=null;rej()};document.head.append(s)}); return pdfjsP; }
 async function pdfToImages(file,maxW=2000){
@@ -1031,18 +1250,51 @@ function confirmClick(btn,fn){ if(btn.dataset.armed){fn();return} btn.dataset.ar
 function field(lbl,name,val,dir,area){const l=mk("label");l.append(mk("span",null,lbl));const i=mk(area?"textarea":"input");i.name=name;i.value=val||"";if(dir)i.dir=dir;l.append(i);return l}
 function pair(lbl,base,o,area){const r=mk("div","two");r.append(field(`${lbl} — ${ui("enLbl")}`,base+"_en",o&&o.en,"ltr",area),field(`${lbl} — ${ui("arLbl")}`,base+"_ar",o&&o.ar,"rtl",area));return r}
 function openModal(title,build,onSubmit){const f=$("#editForm");f.replaceChildren();$("#emTitle").textContent=title;build(f);const b=mk("button","btn solid",ui("save"));b.type="submit";f.append(b);f.onsubmit=e=>{e.preventDefault();onSubmit(f)};$("#editModal").classList.add("show")}
+function mediaManager(listRef){
+  const wrap=mk("div"); wrap.append(mk("div","mlabel",ui("pMedia")));
+  const grid=mk("div","mlist"); wrap.append(grid);
+  const draw=()=>{
+    grid.replaceChildren();
+    listRef.items.forEach((it,ii)=>{
+      const c=mk("div","pm-item"); const ph=mk("div","ph"); const k=kindOf(it);
+      if(k==="yt"){ const im=mk("img"); im.src="https://i.ytimg.com/vi/"+it.yt+"/hqdefault.jpg"; ph.append(im); }
+      else if(k==="vm"){ const d=mk("div",null,"Vimeo"); d.style.cssText="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-weight:700"; ph.append(d); }
+      else if(k==="video"){ const v=mk("video"); v.src=assetURL(it.video)||""; v.muted=true; v.preload="metadata"; ph.append(v); }
+      else { const im=mk("img"); im.src=assetURL(it.img||it.pano)||""; ph.append(im); }
+      ph.append(mk("span","kind",k==="img"?ui("kImg"):k==="pano"?ui("kPano"):k==="yt"?"YouTube":k==="vm"?"Vimeo":ui("kVid")));
+      const ix=mk("div","ix");
+      const mv=j=>{const a=listRef.items;[a[ii],a[j]]=[a[j],a[ii]];draw()};
+      const l=mk("button",null,"‹"); l.type="button"; l.onclick=()=>{if(ii>0)mv(ii-1)};
+      const r=mk("button",null,"›"); r.type="button"; r.onclick=()=>{if(ii<listRef.items.length-1)mv(ii+1)};
+      const x=mk("button",null,"×"); x.type="button"; x.onclick=()=>{listRef.items.splice(ii,1);draw()};
+      ix.append(l,r,x); ph.append(ix); c.append(ph);
+      [["en","ltr","capEn"],["ar","rtl","capAr"]].forEach(([lk,dir,phk])=>{ const ta=mk("textarea"); ta.dir=dir; ta.placeholder=ui(phk); ta.value=(it.cap&&it.cap[lk])||""; ta.oninput=()=>{it.cap={...(it.cap||{}),[lk]:ta.value}}; c.append(ta); });
+      grid.append(c);
+    });
+    const adds=mk("div","pm-adds");
+    const pick=(accept,multi,fn)=>{const i=mk("input");i.type="file";i.accept=accept;i.multiple=multi;i.onchange=()=>fn([...i.files]);i.click()};
+    const push=x=>{listRef.items.push({...x,cap:{en:"",ar:""}});draw()};
+    const ab=(lbl,fn)=>{const b=mk("div","pm-add",ui(lbl));b.onclick=fn;adds.append(b)};
+    ab("addImgS",()=>pick("image/*",true,async fs=>{for(const p of await uploadMany(sortByName(fs),2000))push({img:p})}));
+    ab("addVidS",()=>pick("video/mp4,video/webm,video/quicktime,video/*",false,async fs=>{try{push({video:await uploadVideo(fs[0])});toast(ui("uploaded"))}catch(e){if(e.message!=="big")toast(ui("uploadFail"))}}));
+    ab("addLinkS",()=>{ const u=window.prompt(ui("linkF")+"\n"+ui("linkHelp")); if(u==null) return; const e=parseEmbed(u); if(!e){toast(ui("linkBad"));return} push(e); });
+    ab("addPanoS",()=>pick("image/*",false,async fs=>{try{push({pano:await uploadPano(fs[0])});toast(ui("uploaded"))}catch(e){toast(ui("uploadFail"))}}));
+    grid.append(adds);
+  };
+  draw(); return wrap;
+}
 function openProjectForm(p){
-  let img=null;
+  let img=null; const media={items:projMedia(p).map(x=>({...x,cap:{...(x.cap||{})}}))};
   openModal(p?ui("editProject"):ui("newProject"),f=>{
     f.append(pair(ui("fTitle"),"title",p&&p.title),pair(ui("fType"),"type",p&&p.type),field(ui("fYear"),"year",p&&p.year,"ltr"),pair(ui("fLoc"),"loc",p&&p.loc),pair(ui("fDesc"),"desc",p&&p.desc,true));
     const d=mk("div","drop"),inp=mk("input"),t=mk("span",null,p&&p.img?ui("fImgOk"):ui("fImg"));inp.type="file";inp.accept="image/*";inp.hidden=true;d.append(t,inp);
     if(p&&assetURL(p.img)){const im=mk("img");im.src=assetURL(p.img);d.append(im)}
     d.onclick=()=>inp.click();
     inp.onchange=async()=>{const file=inp.files[0];if(!file)return;t.textContent=ui("uploading");try{img=await uploadImage(file,1800);t.textContent=ui("fImgOk");d.querySelector("img")?.remove();const im=mk("img");im.src=assetURL(img);d.append(im)}catch(e){t.textContent=ui("uploadFail")}};
-    f.append(d);
+    f.append(d, mediaManager(media));
   },f=>{
     const v=n=>(f.elements[n].value||"").trim();
-    const it={id:p?p.id:uid(),ph:p?p.ph:"blank",img:img||(p&&p.img)||null,year:v("year"),title:{en:v("title_en"),ar:v("title_ar")},type:{en:v("type_en"),ar:v("type_ar")},loc:{en:v("loc_en"),ar:v("loc_ar")},desc:{en:v("desc_en"),ar:v("desc_ar")}};
+    const it={id:p?p.id:uid(),ph:p?p.ph:"blank",img:img||(p&&p.img)||null,media:media.items.map(x=>cleanItem({...x,cap:{en:String(x.cap&&x.cap.en||"").trim(),ar:String(x.cap&&x.cap.ar||"").trim()}})).filter(Boolean),year:v("year"),title:{en:v("title_en"),ar:v("title_ar")},type:{en:v("type_en"),ar:v("type_ar")},loc:{en:v("loc_en"),ar:v("loc_ar")},desc:{en:v("desc_en"),ar:v("desc_ar")}};
     saveList("projects",p?S.projects.map(x=>x.id===p.id?it:x):[...S.projects,it]); $("#editModal").classList.remove("show");
   });
 }
@@ -1106,7 +1358,7 @@ function setEditing(on){
   editing=on; document.body.classList.toggle("editing",on);
   $$("[data-t]").forEach(el=>{ if(on){el.setAttribute("contenteditable","plaintext-only");if(el.contentEditable!=="plaintext-only")el.setAttribute("contenteditable","true");el.spellcheck=false}else el.removeAttribute("contenteditable") });
   if(!on) closeTtb();
-  setStatus(""); applyText(); renderPM();
+  setStatus(""); applyText(); renderPM(); renderVideos(); renderPanos();
 }
 $("#fab").onclick=()=>setEditing(!editing);
 document.addEventListener("click",e=>{if(editing&&e.target.closest("[data-t]")&&e.target.closest("a"))e.preventDefault()},true);
@@ -1119,7 +1371,29 @@ document.addEventListener("focusout",e=>{
 document.addEventListener("keydown",e=>{if(editing&&e.key==="Enter"&&e.target.dataset&&e.target.dataset.t){e.preventDefault();e.target.blur()}});
 $("#ebRestore").onclick=function(){confirmClick(this,()=>{const n={};for(const[k,o]of Object.entries(S.text)){const c={...o};delete c[lang];if(Object.keys(c).length)n[k]=c}S.text=n;applyText();queueSave()})};
 $("#ebLogout").onclick=()=>{ls.set("gh-token",null);GH.token=null;setEditing(false);$("#fab").classList.remove("show")};
-async function startOwner(){ try{ applyContent(await ghLoad()); }catch(e){} $("#fab").classList.add("show"); }
+/* storage meter: max(repo size reported by GitHub, total of uploads/) */
+let spaceMB=0, spaceT=null;
+const fmtMB=mb=>mb>=1000?(mb/1024).toFixed(2)+(lang==="ar"?" جيجا":" GB"):Math.round(mb)+(lang==="ar"?" ميجا":" MB");
+function drawSpace(){
+  const el=$("#ebSpace"); if(!ghOn()){el.style.display="none";return}
+  const pct=Math.min(100,spaceMB/1024*100);
+  el.style.display=""; el.title=ui("spaceTip"); el.classList.toggle("warn",pct>=80);
+  $("#ebSpaceTxt").textContent=`${ui("space")}: ${fmtMB(spaceMB)} ${ui("of1GB")} (${pct<1&&pct>0?"<1":Math.round(pct)}%)`;
+  $("#ebSpaceBar").style.width=Math.max(pct,1)+"%";
+}
+async function refreshSpace(){
+  if(!ghOn()) return;
+  let repoMB=0, upMB=0;
+  try{ const info=await gh(""); repoMB=(+info.size||0)/1024; }catch(e){}
+  try{ const list=await gh("/contents/uploads?ref="+encodeURIComponent(GH.branch)); if(Array.isArray(list)) upMB=list.reduce((s,f)=>s+(+f.size||0),0)/1048576; }catch(e){}
+  spaceMB=Math.max(repoMB,upMB,spaceMB); drawSpace();
+}
+function bumpSpace(bytes){ spaceMB+=bytes/1048576; drawSpace(); clearTimeout(spaceT); spaceT=setTimeout(refreshSpace,8000); }
+async function startOwner(){
+  try{ applyContent(await ghLoad()); ghLoaded=true; }
+  catch(e){ ghLoaded=false; toast(ui("notLoaded")); }
+  $("#fab").classList.add("show"); refreshSpace();
+}
 
 /* =====================================================================
    12) INIT
@@ -1127,7 +1401,7 @@ async function startOwner(){ try{ applyContent(await ghLoad()); }catch(e){} $("#
 $("#yr").textContent=new Date().getFullYear();
 $("#burger").onclick=()=>$("#links").classList.toggle("open");
 $$("#links a").forEach(a=>a.addEventListener("click",()=>$("#links").classList.remove("open")));
-$$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o||e.target.hasAttribute("data-close"))o.classList.remove("show")}));
+$$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o||e.target.hasAttribute("data-close")){o.classList.remove("show");if(o.id==="panoOv")closePanoViewer()}}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 $$(".reveal").forEach(el=>io.observe(el));
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(applyStyles);
