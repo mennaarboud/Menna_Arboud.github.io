@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "text": {
   "hero.cta1": {
    "en": "OPEN THE PORTFOLIO"
@@ -49,6 +49,9 @@
   },
   "s2.1l": {
    "en": "HOUSING SECTION, CLASS 2017"
+  },
+  "ct.city": {
+   "ar": "مصر"
   }
  },
  "style": {
@@ -246,5 +249,7 @@
     }
    ]
   }
- ]
+ ],
+ "videos": [],
+ "panos": []
 }
