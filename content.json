@@ -130,6 +130,9 @@
   },
   "x2.b2": {
    "hidden": true
+  },
+  "b:sk-ps": {
+   "hidden": true
   }
  },
  "projects": [
